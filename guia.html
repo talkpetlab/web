@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talkpetlab · Guide</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M14 6h36a12 12 0 0 1 12 12v20a12 12 0 0 1-12 12H26l-12 10v-10a12 12 0 0 1-12-12V18A12 12 0 0 1 14 6z' fill='%233b7bff'/%3E%3Crect x='19' y='20' width='8' height='14' rx='4' fill='%23fff'/%3E%3Crect x='37' y='20' width='8' height='14' rx='4' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  :root{--bg:#050c24;--bg2:#0a1638;--borde:rgba(140,170,255,.16);--texto:#eaf0ff;--suave:#93a3cc;--azul:#3b7bff;--azul2:#6aa1ff;--sol:#ffd25e}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--texto);font-family:"Inter","Segoe UI Variable","Segoe UI",system-ui,sans-serif;line-height:1.65}
+  nav{position:sticky;top:0;backdrop-filter:blur(14px);background:rgba(5,12,36,.8);border-bottom:1px solid var(--borde);z-index:5}
+  nav .w{max-width:820px;margin:0 auto;padding:0 22px;height:60px;display:flex;align-items:center;gap:16px}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:800;color:var(--texto);text-decoration:none}
+  .logo b{color:var(--azul2)}
+  .idiomas{margin-left:auto;display:flex;border:1px solid var(--borde);border-radius:999px;padding:3px}
+  .idiomas button{background:none;border:0;color:var(--suave);font:600 12px ui-monospace,Consolas,monospace;padding:5px 9px;border-radius:999px;cursor:pointer}
+  .idiomas button.on{background:var(--azul);color:#fff}
+  .imp{background:none;border:1px solid var(--borde);color:var(--texto);border-radius:10px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+  main{max-width:820px;margin:0 auto;padding:40px 22px 80px}
+  article{display:none} article.on{display:block}
+  h1{font-size:40px;letter-spacing:-1.2px;line-height:1.05;margin:0 0 8px}
+  .sub{color:var(--suave);margin:0 0 30px}
+  h2{font-size:22px;letter-spacing:-.4px;margin:40px 0 10px;display:flex;align-items:center;gap:12px}
+  h2 span{font:700 12px ui-monospace,Consolas,monospace;color:var(--azul2);border:1px solid var(--borde);border-radius:8px;padding:3px 7px}
+  a{color:var(--azul2)} li{margin:6px 0} p,li{color:#c6d2f2}
+  code{font:13px ui-monospace,Consolas,monospace;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:5px}
+  table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+  td,th{border-bottom:1px solid var(--borde);padding:9px 8px;text-align:left;vertical-align:top;color:#c6d2f2}
+  th{color:var(--texto);font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+  .caja{background:rgba(59,123,255,.08);border:1px solid rgba(59,123,255,.35);border-radius:14px;padding:13px 16px;margin:14px 0}
+  .ojo{background:rgba(255,210,94,.07);border:1px solid rgba(255,210,94,.3);border-radius:14px;padding:13px 16px;margin:14px 0;color:#f3e6c4}
+  @media print{nav{display:none} body{background:#fff;color:#000} p,li,td{color:#222} h2{break-after:avoid} article{display:none!important} article.on{display:block!important}}
+</style>
+</head>
+<body>
+<nav><div class="w">
+  <a class="logo" href="index.html"><svg width="26" height="26" viewBox="0 0 64 64"><path d="M14 6h36a12 12 0 0 1 12 12v20a12 12 0 0 1-12 12H26l-12 10v-10a12 12 0 0 1-12-12V18A12 12 0 0 1 14 6z" fill="#3b7bff"/><rect x="19" y="20" width="8" height="14" rx="4" fill="#fff"/><rect x="37" y="20" width="8" height="14" rx="4" fill="#fff"/></svg><span>talkpet<b>lab</b></span></a>
+  <div class="idiomas" id="idiomas"><button data-l="en">EN</button><button data-l="es">ES</button><button data-l="de">DE</button><button data-l="fr">FR</button></div>
+  <button class="imp" onclick="print()">PDF</button>
+</div></nav>
+<main>
+
+<!-- ===================== ENGLISH ===================== -->
+<article lang="en">
+  <h1>Assembly and user guide</h1>
+  <p class="sub">From the box to your first conversation. About 20 minutes, not counting printing.</p>
+  <h2><span>01</span>What you get</h2>
+  <ul>
+    <li><b>The body file</b> (<code>talkpetlab_cuerpo_175C.stl</code>) for 3D printing. If you bought it printed, you already have it.</li>
+    <li><b>Fit-test rings</b> (<code>anillos_prueba_ajuste.stl</code>) to check how the board fits before printing the body.</li>
+    <li><b>The setup website</b>, which installs and configures the software from your browser.</li>
+  </ul>
+  <p>The electronic board is not included. You buy it directly from its maker (step 02).</p>
+  <h2><span>02</span>What you need</h2>
+  <table>
+    <tr><th>What</th><th>Details</th><th>Approx.</th></tr>
+    <tr><td>Waveshare ESP32-S3-Touch-AMOLED-1.75C</td><td>From the official Waveshare store (website, AliExpress or eBay). Choose the version <b>without battery</b>: it is always plugged in.</td><td>CHF 30–40</td></tr>
+    <tr><td>USB-C data cable</td><td>Not a charge-only cable. If installing fails, try another one.</td><td>—</td></tr>
+    <tr><td>USB charger</td><td>Any 5 V phone charger, 1 A or more.</td><td>—</td></tr>
+    <tr><td>Google account</td><td>To create your Gemini key (step 05).</td><td>0–CHF 10/mo</td></tr>
+    <tr><td>Computer with Chrome or Edge</td><td>Only for installing. Safari, Firefox and phones won't work.</td><td>—</td></tr>
+  </table>
+  <h2><span>03</span>Print the body</h2>
+  <ol>
+    <li>Print the <b>fit-test rings</b> first (about 15 minutes). They have 1, 2 and 3 notches for 0.2, 0.3 and 0.4 mm of clearance.</li>
+    <li>Press the board into each ring and pick the one that holds it without forcing.</li>
+    <li>Print the body standing on its flat base: PLA, 0.2 mm layers, 15 % infill, 3 perimeters, supports "from build plate only".</li>
+    <li>Remove the supports carefully, especially inside the cup and the cable channel.</li>
+  </ol>
+  <div class="caja">No printer? Many libraries, universities and makerspaces print for free or for a few francs. Online printing services work too.</div>
+  <h2><span>04</span>Assembly</h2>
+  <ol>
+    <li>Feed the USB-C cable <b>from the back</b> through the slot in the base and up until it comes out under the cup.</li>
+    <li>Plug it into the board. The USB-C connector sits at the bottom, inside the slot.</li>
+    <li>Rest the board in the cup with the screen facing forward. It sits by gravity: don't force it.</li>
+    <li>Check that the side buttons (PWR and BOOT), the microphones and the speaker grille are uncovered.</li>
+  </ol>
+  <div class="ojo">To install the software (step 06), plug the other end into your computer. Afterwards, plug it into the charger and leave it on your desk.</div>
+  <h2><span>05</span>Create your Gemini key</h2>
+  <ol>
+    <li>Go to <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a> and sign in with your Google account.</li>
+    <li>Click "Create API key" and copy it. It starts with "AIza".</li>
+    <li><b>Recommended for daily use:</b> turn on billing in AI Studio and set a monthly spending cap, for example CHF 15. The free tier is fine for trying it but has daily limits.</li>
+  </ol>
+  <p>Treat the key like a password: don't share or publish it. If you think someone has seen it, delete it in AI Studio and create a new one.</p>
+  <h2><span>06</span>Install and set up</h2>
+  <p>Open the <a href="index.html#install">setup website</a> in Chrome or Edge and follow the steps: board, install, key, WiFi, personality and send. The key goes from your browser to your device over the cable and is never stored on a server.</p>
+  <h2><span>07</span>Using it</h2>
+  <table>
+    <tr><th>Face</th><th>Meaning</th></tr>
+    <tr><td>Rings above the bubble</td><td>It's listening: talk.</td></tr>
+    <tr><td>Eyes up, three dots</td><td>It's thinking.</td></tr>
+    <tr><td>Moving mouth</td><td>It's answering.</td></tr>
+    <tr><td>Raised brow and "!"</td><td>A correction is coming.</td></tr>
+    <tr><td>Smiling eyes</td><td>You said it right.</td></tr>
+    <tr><td>Closed eyes and "Zz"</td><td>It's asleep. Tap the screen to wake it.</td></tr>
+  </table>
+  <ul>
+    <li>Speak normally, a hand or two away. When you finish a sentence, it answers.</li>
+    <li>Tap the screen to put it to sleep or wake it. After 3 minutes of silence it sleeps by itself.</li>
+    <li>To change language, level, voice or WiFi, repeat the WiFi, Personality and Send steps on the website.</li>
+  </ul>
+  <h2><span>08</span>Troubleshooting</h2>
+  <table>
+    <tr><th>Problem</th><th>Fix</th></tr>
+    <tr><td>The computer doesn't see the board</td><td>Try another data cable. If that fails, hold BOOT while plugging it in and press Install again.</td></tr>
+    <tr><td>It keeps thinking and never answers</td><td>Check that your WiFi is 2.4 GHz and the password is right. Repeat the Send step.</td></tr>
+    <tr><td>It answers, then stops</td><td>You may have used up the daily free quota. Turn on billing or wait until tomorrow.</td></tr>
+    <tr><td>It hears you badly</td><td>Move closer and make sure the microphone holes aren't covered.</td></tr>
+    <tr><td>Nothing happens</td><td>Unplug it for 10 seconds. If it doesn't turn on, press the PWR button.</td></tr>
+  </table>
+  <h2><span>09</span>Privacy, costs and safety</h2>
+  <ul>
+    <li><b>Privacy.</b> Your voice goes straight from the device to Google (Gemini) with your key. Talkpetlab has no servers and receives nothing. In Switzerland, the EEA and the UK, Google does not use what you say to improve its products, even on the free tier (Gemini API terms).</li>
+    <li><b>Costs.</b> AI usage is billed to your Google account. Set a spending cap.</li>
+    <li><b>Age.</b> Adults only (18+), as Google's terms require. It is not a toy.</li>
+    <li><b>Electrical safety.</b> Use a good-quality charger. If your board has a battery, don't leave it charging unattended, don't puncture it and keep it away from heat.</li>
+    <li>Talkpetlab is an independent project, not affiliated with Google or Waveshare. The board's warranty is provided by Waveshare.</li>
+  </ul>
+</article>
+
+<!-- ===================== ESPAÑOL ===================== -->
+<article lang="es">
+  <h1>Guía de montaje y uso</h1>
+  <p class="sub">De la caja a la primera conversación. Unos 20 minutos, sin contar la impresión.</p>
+  <h2><span>01</span>Lo que recibes</h2>
+  <ul>
+    <li><b>El archivo del cuerpo</b> (<code>talkpetlab_cuerpo_175C.stl</code>) para imprimir en 3D. Si lo has comprado impreso, ya lo tienes.</li>
+    <li><b>Anillos de prueba</b> (<code>anillos_prueba_ajuste.stl</code>) para comprobar el ajuste de la placa antes de imprimir el cuerpo.</li>
+    <li><b>La web de instalación</b>, que instala y configura el programa desde el navegador.</li>
+  </ul>
+  <p>La placa electrónica no viene incluida. La compras directamente a su fabricante (paso 02).</p>
+  <h2><span>02</span>Lo que necesitas</h2>
+  <table>
+    <tr><th>Qué</th><th>Detalles</th><th>Aprox.</th></tr>
+    <tr><td>Waveshare ESP32-S3-Touch-AMOLED-1.75C</td><td>En la tienda oficial de Waveshare (web, AliExpress o eBay). Elige la versión <b>sin batería</b>: va siempre enchufado.</td><td>CHF 30–40</td></tr>
+    <tr><td>Cable USB-C de datos</td><td>Que no sea solo de carga. Si la instalación falla, prueba otro.</td><td>—</td></tr>
+    <tr><td>Cargador USB</td><td>Cualquier cargador de móvil de 5 V y 1 A o más.</td><td>—</td></tr>
+    <tr><td>Cuenta de Google</td><td>Para crear tu clave de Gemini (paso 05).</td><td>0–CHF 10/mes</td></tr>
+    <tr><td>Ordenador con Chrome o Edge</td><td>Solo para instalar. No vale Safari, Firefox ni el móvil.</td><td>—</td></tr>
+  </table>
+  <h2><span>03</span>Imprimir el cuerpo</h2>
+  <ol>
+    <li>Imprime primero los <b>anillos de prueba</b> (unos 15 minutos). Tienen 1, 2 y 3 muescas: 0,2, 0,3 y 0,4 mm de holgura.</li>
+    <li>Mete la placa en cada anillo y elige el que la sujeta sin forzar.</li>
+    <li>Imprime el cuerpo de pie sobre su base plana: PLA, capa de 0,2 mm, relleno del 15 %, 3 perímetros, soportes "solo desde la base".</li>
+    <li>Quita los soportes con cuidado, sobre todo dentro de la copa y del canal del cable.</li>
+  </ol>
+  <div class="caja">¿No tienes impresora? Muchas bibliotecas, universidades y makerspaces imprimen gratis o por pocos francos. También hay servicios de impresión en línea.</div>
+  <h2><span>04</span>Montaje</h2>
+  <ol>
+    <li>Pasa el cable USB-C <b>desde atrás</b> por la ranura de la base y súbelo hasta que asome bajo la copa.</li>
+    <li>Conéctalo a la placa. El conector USB-C queda abajo, dentro de la ranura.</li>
+    <li>Apoya la placa en la copa con la pantalla hacia delante. Entra por gravedad: no la fuerces.</li>
+    <li>Comprueba que los botones laterales (PWR y BOOT), los micrófonos y la rejilla del altavoz quedan al aire.</li>
+  </ol>
+  <div class="ojo">Para instalar el programa (paso 06), conecta el otro extremo al ordenador. Después, enchúfalo al cargador y déjalo en tu mesa.</div>
+  <h2><span>05</span>Crear tu clave de Gemini</h2>
+  <ol>
+    <li>Entra en <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a> con tu cuenta de Google.</li>
+    <li>Pulsa "Create API key" y cópiala. Empieza por "AIza".</li>
+    <li><b>Recomendado para uso diario:</b> activa la facturación en AI Studio y pon un límite de gasto mensual, por ejemplo CHF 15. La cuota gratuita sirve para probar, pero tiene límites diarios.</li>
+  </ol>
+  <p>Trata la clave como una contraseña: no la compartas ni la publiques. Si crees que alguien la ha visto, bórrala en AI Studio y crea otra.</p>
+  <h2><span>06</span>Instalar y configurar</h2>
+  <p>Abre la <a href="index.html#install">web de instalación</a> en Chrome o Edge y sigue los pasos: placa, instalar, clave, WiFi, personalidad y enviar. La clave va de tu navegador a tu aparato por el cable y nunca se guarda en un servidor.</p>
+  <h2><span>07</span>Uso</h2>
+  <table>
+    <tr><th>Cara</th><th>Significa</th></tr>
+    <tr><td>Ondas sobre el bocadillo</td><td>Te escucha: habla.</td></tr>
+    <tr><td>Ojos arriba y tres puntos</td><td>Está pensando.</td></tr>
+    <tr><td>Boca moviéndose</td><td>Te contesta.</td></tr>
+    <tr><td>Ceja levantada y "!"</td><td>Viene una corrección.</td></tr>
+    <tr><td>Ojos sonrientes</td><td>Lo has dicho bien.</td></tr>
+    <tr><td>Ojos cerrados y "Zz"</td><td>Está dormido. Toca la pantalla para despertarlo.</td></tr>
+  </table>
+  <ul>
+    <li>Habla normal, a un palmo o dos. Cuando acabas una frase, contesta.</li>
+    <li>Toca la pantalla para dormirlo o despertarlo. Tras 3 minutos de silencio se duerme solo.</li>
+    <li>Para cambiar de idioma, nivel, voz o WiFi, repite en la web los pasos WiFi, Personalidad y Enviar.</li>
+  </ul>
+  <h2><span>08</span>Si algo falla</h2>
+  <table>
+    <tr><th>Problema</th><th>Solución</th></tr>
+    <tr><td>El ordenador no ve la placa</td><td>Prueba otro cable de datos. Si sigue igual, mantén pulsado BOOT al enchufarla y vuelve a pulsar Instalar.</td></tr>
+    <tr><td>Se queda pensando y no contesta</td><td>Comprueba que tu WiFi sea de 2,4 GHz y la contraseña correcta. Repite el paso Enviar.</td></tr>
+    <tr><td>Contesta y luego deja de hacerlo</td><td>Puede que hayas agotado la cuota gratuita del día. Activa la facturación o espera a mañana.</td></tr>
+    <tr><td>Te oye mal</td><td>Acércate y comprueba que los agujeros de los micros no estén tapados.</td></tr>
+    <tr><td>No hace nada</td><td>Desenchúfalo 10 segundos. Si no se enciende, pulsa el botón PWR.</td></tr>
+  </table>
+  <h2><span>09</span>Privacidad, costes y seguridad</h2>
+  <ul>
+    <li><b>Privacidad.</b> Tu voz va directamente del aparato a Google (Gemini) con tu clave. Talkpetlab no tiene servidores y no recibe nada. En Suiza, el EEE y el Reino Unido, Google no usa lo que dices para mejorar sus productos, también con la cuota gratuita (condiciones de la API de Gemini).</li>
+    <li><b>Costes.</b> Lo que gastes en la IA lo paga tu cuenta de Google. Pon un límite de gasto.</li>
+    <li><b>Edad.</b> Solo para mayores de 18 años, como exigen las condiciones de Google. No es un juguete.</li>
+    <li><b>Seguridad eléctrica.</b> Usa un cargador de calidad. Si tu placa tiene batería, no la dejes cargando sin vigilar, no la perfores y no la expongas al calor.</li>
+    <li>Talkpetlab es un proyecto independiente, sin relación con Google ni Waveshare. La garantía de la placa la da Waveshare.</li>
+  </ul>
+</article>
+
+<!-- ===================== DEUTSCH ===================== -->
+<article lang="de">
+  <h1>Montage- und Bedienungsanleitung</h1>
+  <p class="sub">Vom Auspacken bis zum ersten Gespräch. Etwa 20 Minuten, ohne Druckzeit.</p>
+  <h2><span>01</span>Was du bekommst</h2>
+  <ul>
+    <li><b>Die Gehäusedatei</b> (<code>talkpetlab_cuerpo_175C.stl</code>) für den 3D-Druck. Hast du es gedruckt gekauft, hast du es schon.</li>
+    <li><b>Passringe</b> (<code>anillos_prueba_ajuste.stl</code>), um vor dem Druck des Gehäuses zu prüfen, wie das Board sitzt.</li>
+    <li><b>Die Einrichtungs-Website</b>, die die Software im Browser installiert und konfiguriert.</li>
+  </ul>
+  <p>Das Elektronik-Board ist nicht enthalten. Du kaufst es direkt beim Hersteller (Schritt 02).</p>
+  <h2><span>02</span>Was du brauchst</h2>
+  <table>
+    <tr><th>Was</th><th>Details</th><th>Ca.</th></tr>
+    <tr><td>Waveshare ESP32-S3-Touch-AMOLED-1.75C</td><td>Im offiziellen Waveshare-Shop (Website, AliExpress oder eBay). Wähle die Version <b>ohne Akku</b>: er ist immer eingesteckt.</td><td>CHF 30–40</td></tr>
+    <tr><td>USB-C-Datenkabel</td><td>Kein reines Ladekabel. Klappt die Installation nicht, probier ein anderes.</td><td>—</td></tr>
+    <tr><td>USB-Netzteil</td><td>Jedes Handy-Netzteil mit 5 V und mindestens 1 A.</td><td>—</td></tr>
+    <tr><td>Google-Konto</td><td>Für deinen Gemini-Schlüssel (Schritt 05).</td><td>0–CHF 10/Mt.</td></tr>
+    <tr><td>Computer mit Chrome oder Edge</td><td>Nur zum Installieren. Safari, Firefox und Handys funktionieren nicht.</td><td>—</td></tr>
+  </table>
+  <h2><span>03</span>Gehäuse drucken</h2>
+  <ol>
+    <li>Drucke zuerst die <b>Passringe</b> (etwa 15 Minuten). Sie haben 1, 2 und 3 Kerben für 0,2, 0,3 und 0,4 mm Spiel.</li>
+    <li>Drück das Board in jeden Ring und wähle den, der es ohne Kraft hält.</li>
+    <li>Drucke das Gehäuse stehend auf seiner flachen Unterseite: PLA, 0,2 mm Schichten, 15 % Füllung, 3 Perimeter, Stützen "nur von der Druckplatte".</li>
+    <li>Entferne die Stützen vorsichtig, vor allem in der Mulde und im Kabelkanal.</li>
+  </ol>
+  <div class="caja">Kein Drucker? Viele Bibliotheken, Hochschulen und Makerspaces drucken gratis oder für ein paar Franken. Online-Druckdienste gehen auch.</div>
+  <h2><span>04</span>Montage</h2>
+  <ol>
+    <li>Führe das USB-C-Kabel <b>von hinten</b> durch den Schlitz im Sockel nach oben, bis es unter der Mulde herauskommt.</li>
+    <li>Steck es ins Board. Der USB-C-Stecker sitzt unten im Schlitz.</li>
+    <li>Leg das Board mit dem Display nach vorne in die Mulde. Es hält durch Schwerkraft: nicht drücken.</li>
+    <li>Prüfe, dass die seitlichen Tasten (PWR und BOOT), die Mikrofone und das Lautsprechergitter frei sind.</li>
+  </ol>
+  <div class="ojo">Zum Installieren (Schritt 06) steckst du das andere Kabelende in den Computer. Danach ans Netzteil und auf den Schreibtisch.</div>
+  <h2><span>05</span>Gemini-Schlüssel erstellen</h2>
+  <ol>
+    <li>Öffne <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a> und melde dich mit deinem Google-Konto an.</li>
+    <li>Klick auf "Create API key" und kopiere ihn. Er beginnt mit "AIza".</li>
+    <li><b>Empfohlen für den täglichen Gebrauch:</b> Aktiviere die Abrechnung in AI Studio und setz ein monatliches Ausgabenlimit, zum Beispiel CHF 15. Das Gratiskontingent reicht zum Ausprobieren, hat aber Tageslimits.</li>
+  </ol>
+  <p>Behandle den Schlüssel wie ein Passwort: nicht teilen, nicht veröffentlichen. Falls ihn jemand gesehen hat, lösch ihn in AI Studio und erstelle einen neuen.</p>
+  <h2><span>06</span>Installieren und einrichten</h2>
+  <p>Öffne die <a href="index.html#install">Einrichtungs-Website</a> in Chrome oder Edge und folge den Schritten: Board, Installieren, Schlüssel, WLAN, Charakter und Senden. Der Schlüssel geht per Kabel von deinem Browser auf dein Gerät und wird nie auf einem Server gespeichert.</p>
+  <h2><span>07</span>Bedienung</h2>
+  <table>
+    <tr><th>Gesicht</th><th>Bedeutung</th></tr>
+    <tr><td>Wellen über der Sprechblase</td><td>Er hört zu: sprich.</td></tr>
+    <tr><td>Augen oben, drei Punkte</td><td>Er denkt nach.</td></tr>
+    <tr><td>Mund bewegt sich</td><td>Er antwortet.</td></tr>
+    <tr><td>Hochgezogene Braue und "!"</td><td>Eine Korrektur kommt.</td></tr>
+    <tr><td>Lächelnde Augen</td><td>Richtig gesagt.</td></tr>
+    <tr><td>Geschlossene Augen und "Zz"</td><td>Er schläft. Tipp aufs Display, um ihn zu wecken.</td></tr>
+  </table>
+  <ul>
+    <li>Sprich normal, ein, zwei Handbreit entfernt. Wenn dein Satz fertig ist, antwortet er.</li>
+    <li>Tipp aufs Display, um ihn schlafen zu legen oder zu wecken. Nach 3 Minuten Stille schläft er von selbst ein.</li>
+    <li>Um Sprache, Niveau, Stimme oder WLAN zu ändern, wiederhole auf der Website die Schritte WLAN, Charakter und Senden.</li>
+  </ul>
+  <h2><span>08</span>Wenn etwas nicht klappt</h2>
+  <table>
+    <tr><th>Problem</th><th>Lösung</th></tr>
+    <tr><td>Der Computer erkennt das Board nicht</td><td>Probier ein anderes Datenkabel. Sonst BOOT beim Einstecken gedrückt halten und erneut Installieren klicken.</td></tr>
+    <tr><td>Er denkt endlos und antwortet nicht</td><td>Prüfe, ob dein WLAN 2,4 GHz hat und das Passwort stimmt. Wiederhole den Schritt Senden.</td></tr>
+    <tr><td>Er antwortet und hört dann auf</td><td>Vielleicht ist das tägliche Gratiskontingent aufgebraucht. Abrechnung aktivieren oder bis morgen warten.</td></tr>
+    <tr><td>Er versteht dich schlecht</td><td>Geh näher heran und prüfe, dass die Mikrofonlöcher frei sind.</td></tr>
+    <tr><td>Nichts passiert</td><td>10 Sekunden ausstecken. Geht er nicht an, drück die PWR-Taste.</td></tr>
+  </table>
+  <h2><span>09</span>Datenschutz, Kosten und Sicherheit</h2>
+  <ul>
+    <li><b>Datenschutz.</b> Deine Stimme geht direkt vom Gerät zu Google (Gemini), mit deinem Schlüssel. Talkpetlab hat keine Server und erhält nichts. In der Schweiz, im EWR und in Grossbritannien nutzt Google das Gesagte nicht zur Produktverbesserung, auch nicht im Gratiskontingent (Bedingungen der Gemini-API).</li>
+    <li><b>Kosten.</b> Die KI-Nutzung wird deinem Google-Konto belastet. Setz ein Ausgabenlimit.</li>
+    <li><b>Alter.</b> Nur für Erwachsene (18+), wie Googles Bedingungen verlangen. Kein Spielzeug.</li>
+    <li><b>Elektrische Sicherheit.</b> Nutze ein gutes Netzteil. Hat dein Board einen Akku: nicht unbeaufsichtigt laden, nicht beschädigen, von Hitze fernhalten.</li>
+    <li>Talkpetlab ist ein unabhängiges Projekt, nicht mit Google oder Waveshare verbunden. Die Garantie für das Board gibt Waveshare.</li>
+  </ul>
+</article>
+
+<!-- ===================== FRANÇAIS ===================== -->
+<article lang="fr">
+  <h1>Guide de montage et d'utilisation</h1>
+  <p class="sub">Du carton à la première conversation. Environ 20 minutes, sans compter l'impression.</p>
+  <h2><span>01</span>Ce que tu reçois</h2>
+  <ul>
+    <li><b>Le fichier du boîtier</b> (<code>talkpetlab_cuerpo_175C.stl</code>) pour l'impression 3D. Si tu l'as acheté imprimé, tu l'as déjà.</li>
+    <li><b>Des anneaux de test</b> (<code>anillos_prueba_ajuste.stl</code>) pour vérifier l'ajustement de la carte avant d'imprimer le boîtier.</li>
+    <li><b>Le site d'installation</b>, qui installe et configure le logiciel depuis ton navigateur.</li>
+  </ul>
+  <p>La carte électronique n'est pas incluse. Tu l'achètes directement chez son fabricant (étape 02).</p>
+  <h2><span>02</span>Ce qu'il te faut</h2>
+  <table>
+    <tr><th>Quoi</th><th>Détails</th><th>Env.</th></tr>
+    <tr><td>Waveshare ESP32-S3-Touch-AMOLED-1.75C</td><td>Dans la boutique officielle Waveshare (site, AliExpress ou eBay). Choisis la version <b>sans batterie</b> : il reste toujours branché.</td><td>CHF 30–40</td></tr>
+    <tr><td>Câble USB-C de données</td><td>Pas un câble de charge seule. Si l'installation échoue, essaie-en un autre.</td><td>—</td></tr>
+    <tr><td>Chargeur USB</td><td>N'importe quel chargeur de téléphone 5 V, 1 A ou plus.</td><td>—</td></tr>
+    <tr><td>Compte Google</td><td>Pour créer ta clé Gemini (étape 05).</td><td>0–CHF 10/mois</td></tr>
+    <tr><td>Ordinateur avec Chrome ou Edge</td><td>Seulement pour l'installation. Safari, Firefox et mobiles ne marchent pas.</td><td>—</td></tr>
+  </table>
+  <h2><span>03</span>Imprimer le boîtier</h2>
+  <ol>
+    <li>Imprime d'abord les <b>anneaux de test</b> (environ 15 minutes). Ils ont 1, 2 et 3 encoches : 0,2, 0,3 et 0,4 mm de jeu.</li>
+    <li>Insère la carte dans chaque anneau et choisis celui qui la tient sans forcer.</li>
+    <li>Imprime le boîtier debout sur sa base plate : PLA, couches de 0,2 mm, remplissage 15 %, 3 périmètres, supports « depuis le plateau uniquement ».</li>
+    <li>Retire les supports avec soin, surtout dans le logement et le canal du câble.</li>
+  </ol>
+  <div class="caja">Pas d'imprimante ? Beaucoup de bibliothèques, d'universités et de makerspaces impriment gratuitement ou pour quelques francs. Les services d'impression en ligne fonctionnent aussi.</div>
+  <h2><span>04</span>Montage</h2>
+  <ol>
+    <li>Passe le câble USB-C <b>par l'arrière</b> dans la fente de la base et remonte-le jusqu'à ce qu'il sorte sous le logement.</li>
+    <li>Branche-le à la carte. Le connecteur USB-C se trouve en bas, dans la fente.</li>
+    <li>Pose la carte dans le logement, écran vers l'avant. Elle tient par gravité : ne force pas.</li>
+    <li>Vérifie que les boutons latéraux (PWR et BOOT), les micros et la grille du haut-parleur restent dégagés.</li>
+  </ol>
+  <div class="ojo">Pour installer le logiciel (étape 06), branche l'autre extrémité à l'ordinateur. Ensuite, branche-le au chargeur et pose-le sur ton bureau.</div>
+  <h2><span>05</span>Créer ta clé Gemini</h2>
+  <ol>
+    <li>Va sur <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a> et connecte-toi avec ton compte Google.</li>
+    <li>Clique sur « Create API key » et copie-la. Elle commence par « AIza ».</li>
+    <li><b>Recommandé pour un usage quotidien :</b> active la facturation dans AI Studio et fixe un plafond mensuel, par exemple CHF 15. Le quota gratuit suffit pour essayer mais a des limites quotidiennes.</li>
+  </ol>
+  <p>Traite la clé comme un mot de passe : ne la partage pas et ne la publie pas. Si quelqu'un l'a vue, supprime-la dans AI Studio et crée-en une nouvelle.</p>
+  <h2><span>06</span>Installer et configurer</h2>
+  <p>Ouvre le <a href="index.html#install">site d'installation</a> dans Chrome ou Edge et suis les étapes : carte, installer, clé, WiFi, caractère et envoyer. La clé passe de ton navigateur à ton appareil par le câble et n'est jamais stockée sur un serveur.</p>
+  <h2><span>07</span>Utilisation</h2>
+  <table>
+    <tr><th>Visage</th><th>Signification</th></tr>
+    <tr><td>Ondes au-dessus de la bulle</td><td>Il écoute : parle.</td></tr>
+    <tr><td>Yeux en haut, trois points</td><td>Il réfléchit.</td></tr>
+    <tr><td>Bouche qui bouge</td><td>Il répond.</td></tr>
+    <tr><td>Sourcil levé et « ! »</td><td>Une correction arrive.</td></tr>
+    <tr><td>Yeux souriants</td><td>Bien dit.</td></tr>
+    <tr><td>Yeux fermés et « Zz »</td><td>Il dort. Touche l'écran pour le réveiller.</td></tr>
+  </table>
+  <ul>
+    <li>Parle normalement, à une ou deux mains de distance. Quand tu finis ta phrase, il répond.</li>
+    <li>Touche l'écran pour l'endormir ou le réveiller. Après 3 minutes de silence, il s'endort tout seul.</li>
+    <li>Pour changer de langue, de niveau, de voix ou de WiFi, refais sur le site les étapes WiFi, Caractère et Envoyer.</li>
+  </ul>
+  <h2><span>08</span>En cas de problème</h2>
+  <table>
+    <tr><th>Problème</th><th>Solution</th></tr>
+    <tr><td>L'ordinateur ne voit pas la carte</td><td>Essaie un autre câble de données. Sinon, maintiens BOOT en la branchant et clique à nouveau sur Installer.</td></tr>
+    <tr><td>Il réfléchit sans fin et ne répond pas</td><td>Vérifie que ton WiFi est en 2,4 GHz et que le mot de passe est correct. Refais l'étape Envoyer.</td></tr>
+    <tr><td>Il répond puis s'arrête</td><td>Tu as peut-être épuisé le quota gratuit du jour. Active la facturation ou attends demain.</td></tr>
+    <tr><td>Il t'entend mal</td><td>Rapproche-toi et vérifie que les trous des micros ne sont pas bouchés.</td></tr>
+    <tr><td>Rien ne se passe</td><td>Débranche-le 10 secondes. S'il ne s'allume pas, appuie sur le bouton PWR.</td></tr>
+  </table>
+  <h2><span>09</span>Confidentialité, coûts et sécurité</h2>
+  <ul>
+    <li><b>Confidentialité.</b> Ta voix va directement de l'appareil à Google (Gemini) avec ta clé. Talkpetlab n'a pas de serveurs et ne reçoit rien. En Suisse, dans l'EEE et au Royaume-Uni, Google n'utilise pas ce que tu dis pour améliorer ses produits, même avec le quota gratuit (conditions de l'API Gemini).</li>
+    <li><b>Coûts.</b> L'usage de l'IA est facturé sur ton compte Google. Fixe un plafond de dépenses.</li>
+    <li><b>Âge.</b> Réservé aux adultes (18+), comme l'exigent les conditions de Google. Ce n'est pas un jouet.</li>
+    <li><b>Sécurité électrique.</b> Utilise un chargeur de qualité. Si ta carte a une batterie, ne la laisse pas charger sans surveillance, ne la perce pas et tiens-la loin de la chaleur.</li>
+    <li>Talkpetlab est un projet indépendant, sans lien avec Google ni Waveshare. La garantie de la carte est assurée par Waveshare.</li>
+  </ul>
+</article>
+
+</main>
+<script>
+const IDIOMAS = ['en','es','de','fr'];
+function detectar() {
+  let g = null; try { g = localStorage.getItem('tpl_lang'); } catch {}
+  if (IDIOMAS.includes(g)) return g;
+  for (const l of (navigator.languages || [navigator.language || 'en'])) { const c = (l || '').slice(0, 2).toLowerCase(); if (IDIOMAS.includes(c)) return c; }
+  return 'en';
+}
+function poner(l) {
+  document.documentElement.lang = l;
+  document.querySelectorAll('article').forEach(a => a.classList.toggle('on', a.lang === l));
+  document.querySelectorAll('#idiomas button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+}
+document.querySelectorAll('#idiomas button').forEach(b => b.onclick = () => { try { localStorage.setItem('tpl_lang', b.dataset.l); } catch {} poner(b.dataset.l); });
+poner(detectar());
+</script>
+</body>
+</html>
