@@ -149,6 +149,12 @@
   }
 .banda{background:linear-gradient(90deg,#3b2a05,#4a3608);color:#ffd25e;text-align:center;font:600 13px/1.4 system-ui,sans-serif;padding:7px 14px;border-bottom:1px solid rgba(255,210,94,.25)}
   .banda b{letter-spacing:.6px;text-transform:uppercase;font-size:11.5px;margin-right:8px;border:1px solid rgba(255,210,94,.5);border-radius:999px;padding:1px 8px}
+.tienda{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .tienda .celda{display:flex;flex-direction:column;gap:6px}
+  .tienda .celda .acc2{margin-top:auto;padding-top:14px}
+  .tienda .btn{font-size:14px;padding:10px 16px}
+  span.btn.sec{opacity:.55;cursor:default}
+  @media (max-width:820px){.tienda{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -189,6 +195,17 @@
     <div class="celda c-c"><span class="num">03</span><h3 data-i18n="c3_t"></h3><p data-i18n="c3_p"></p></div>
     <div class="celda c-d"><span class="num">04</span><span class="precio" data-i18n="c4_price"></span><h3 data-i18n="c4_t"></h3><p data-i18n="c4_p"></p></div>
     <div class="celda c-e"><span class="num">05</span><h3 data-i18n="c5_t"></h3><p data-i18n="c5_p"></p></div>
+  </div>
+</div></section>
+
+<section class="bloque" id="get" style="padding-top:10px"><div class="wrap">
+  <p class="etq" data-i18n="get_etq"></p>
+  <h2 data-i18n="get_title"></h2>
+  <p class="sub" data-i18n="get_sub"></p>
+  <div class="tienda">
+    <div class="celda"><span class="num">A</span><h3 data-i18n="g1_t"></h3><p data-i18n="g1_p"></p><div class="acc2"><a class="btn pri" href="https://www.waveshare.com/product/esp32-s3-touch-amoled-1.75c.htm" target="_blank" rel="noopener" data-i18n="g1_b"></a></div></div>
+    <div class="celda"><span class="num">B</span><h3 data-i18n="g2_t"></h3><p data-i18n="g2_p"></p><div class="acc2"><span class="btn sec">Printables · <span data-i18n="soon"></span></span> <span class="btn sec">MakerWorld · <span data-i18n="soon"></span></span></div></div>
+    <div class="celda"><span class="num">C</span><h3 data-i18n="g3_t"></h3><p data-i18n="g3_p"></p><div class="acc2"><span class="btn sec"><span data-i18n="g3_b"></span> · <span data-i18n="soon"></span></span></div></div>
   </div>
 </div></section>
 
@@ -352,7 +369,7 @@ en:{
  inst_etq:"Setup · ~5 min",inst_title:"Install and set up",inst_sub:"Keep the board plugged into your computer with the USB-C cable.",
  browser_warn:"This page needs <b>Chrome or Edge on a computer</b>. It does not work in Safari, Firefox or on a phone.",
  s0:"Board",s1:"Install",s2:"Key",s3:"WiFi",s4:"Personality",s5:"Send",s6:"Talk!",
- p0_t:"Which board do you have?",p0_n:"If you don't have one yet, get the first one.",soon:"soon",expe:"experimental",proto_t:"Prototype",proto:"First devices are being tested. Firmware is experimental: things may not work yet.",
+ p0_t:"Which board do you have?",p0_n:"If you don't have one yet, get the first one.",soon:"soon",get_etq:"Get it",get_title:"Three pieces, your choice.",get_sub:"You buy the board yourself, directly from the maker. The body is yours to print, or we print it for you in Switzerland.",g1_t:"The board",g1_p:"Waveshare ESP32-S3 AMOLED 1.75C. Buy it from Waveshare (website or their official AliExpress store). We do not resell boards.",g1_b:"View at Waveshare",g2_t:"The body (3D file)",g2_p:"Print it yourself in PLA or PETG, about 60 g. Free for personal use.",g3_t:"The body, printed",g3_p:"Ready to use, shipped within Switzerland. Pay by TWINT or card.",g3_b:"Order",expe:"experimental",proto_t:"Prototype",proto:"First devices are being tested. Firmware is experimental: things may not work yet.",
  b175_d:"Round, aluminium, two mics. The board for the Talkpetlab body.",b18_d:"Rectangular, 368×448 px, with speaker.",bat_d:"Tiny, 24 mm, 128 px screen.",
  next:"Next",back:"Back",installed:"It's installed",
  p1_t:"Install the software",p1_l1:"Connect the board to your computer with the USB-C cable.",p1_l2:"Press the button and pick the port that appears (often \"USB JTAG/serial debug unit\" or \"ESP32-S3\").",p1_l3:"Confirm and wait about a minute without unplugging.",
@@ -402,7 +419,7 @@ es:{
  inst_etq:"Instalación · ~5 min",inst_title:"Instalar y configurar",inst_sub:"Ten la placa enchufada al ordenador con el cable USB-C.",
  browser_warn:"Esta página necesita <b>Chrome o Edge en un ordenador</b>. No funciona en Safari, Firefox ni en el móvil.",
  s0:"Placa",s1:"Instalar",s2:"Clave",s3:"WiFi",s4:"Personalidad",s5:"Enviar",s6:"¡A hablar!",
- p0_t:"¿Qué placa tienes?",p0_n:"Si aún no tienes ninguna, compra la primera.",soon:"pronto",expe:"experimental",proto_t:"Prototipo",proto:"Estamos probando los primeros aparatos. El firmware es experimental: puede que algo aún no funcione.",
+ p0_t:"¿Qué placa tienes?",p0_n:"Si aún no tienes ninguna, compra la primera.",soon:"pronto",get_etq:"Consíguelo",get_title:"Tres piezas, tú eliges.",get_sub:"La placa la compras tú, directamente al fabricante. El cuerpo lo imprimes tú o te lo imprimimos en Suiza.",g1_t:"La placa",g1_p:"Waveshare ESP32-S3 AMOLED 1.75C. Cómprala a Waveshare (su web o su tienda oficial de AliExpress). No revendemos placas.",g1_b:"Ver en Waveshare",g2_t:"El cuerpo (archivo 3D)",g2_p:"Imprímelo tú en PLA o PETG, unos 60 g. Gratis para uso personal.",g3_t:"El cuerpo, impreso",g3_p:"Listo para usar, con envío dentro de Suiza. Pago con TWINT o tarjeta.",g3_b:"Pedir",expe:"experimental",proto_t:"Prototipo",proto:"Estamos probando los primeros aparatos. El firmware es experimental: puede que algo aún no funcione.",
  b175_d:"Redonda, de aluminio, con dos micros. La placa del cuerpo Talkpetlab.",b18_d:"Rectangular, 368×448 px, con altavoz.",bat_d:"Diminuta, 24 mm, pantalla de 128 px.",
  next:"Siguiente",back:"Atrás",installed:"Ya está instalado",
  p1_t:"Instalar el programa",p1_l1:"Conecta la placa al ordenador con el cable USB-C.",p1_l2:"Pulsa el botón y elige el puerto que aparezca (suele llamarse \"USB JTAG/serial debug unit\" o \"ESP32-S3\").",p1_l3:"Acepta y espera aproximadamente un minuto sin desenchufar.",
@@ -452,7 +469,7 @@ de:{
  inst_etq:"Einrichtung · ~5 Min.",inst_title:"Installieren und einrichten",inst_sub:"Lass das Board mit dem USB-C-Kabel am Computer angeschlossen.",
  browser_warn:"Diese Seite braucht <b>Chrome oder Edge auf einem Computer</b>. Safari, Firefox und Handys funktionieren nicht.",
  s0:"Board",s1:"Installieren",s2:"Schlüssel",s3:"WLAN",s4:"Charakter",s5:"Senden",s6:"Los!",
- p0_t:"Welches Board hast du?",p0_n:"Falls du noch keins hast: nimm das erste.",soon:"bald",expe:"experimentell",proto_t:"Prototyp",proto:"Die ersten Geräte werden getestet. Die Firmware ist experimentell: Manches funktioniert vielleicht noch nicht.",
+ p0_t:"Welches Board hast du?",p0_n:"Falls du noch keins hast: nimm das erste.",soon:"bald",get_etq:"Bekommen",get_title:"Drei Teile, du entscheidest.",get_sub:"Das Board kaufst du selbst, direkt beim Hersteller. Das Gehäuse druckst du selbst, oder wir drucken es für dich in der Schweiz.",g1_t:"Das Board",g1_p:"Waveshare ESP32-S3 AMOLED 1.75C. Kauf es bei Waveshare (Website oder offizieller AliExpress-Shop). Wir verkaufen keine Boards weiter.",g1_b:"Bei Waveshare ansehen",g2_t:"Das Gehäuse (3D-Datei)",g2_p:"Druck es selbst in PLA oder PETG, etwa 60 g. Kostenlos für den privaten Gebrauch.",g3_t:"Das Gehäuse, gedruckt",g3_p:"Fertig gedruckt, Versand innerhalb der Schweiz. Bezahlung mit TWINT oder Karte.",g3_b:"Bestellen",expe:"experimentell",proto_t:"Prototyp",proto:"Die ersten Geräte werden getestet. Die Firmware ist experimentell: Manches funktioniert vielleicht noch nicht.",
  b175_d:"Rund, Aluminium, zwei Mikros. Das Board für das Talkpetlab-Gehäuse.",b18_d:"Rechteckig, 368×448 px, mit Lautsprecher.",bat_d:"Winzig, 24 mm, 128-px-Display.",
  next:"Weiter",back:"Zurück",installed:"Ist installiert",
  p1_t:"Software installieren",p1_l1:"Schliess das Board mit dem USB-C-Kabel an den Computer an.",p1_l2:"Klick auf den Button und wähle den angezeigten Port (oft \"USB JTAG/serial debug unit\" oder \"ESP32-S3\").",p1_l3:"Bestätigen und etwa eine Minute warten, ohne auszustecken.",
@@ -502,7 +519,7 @@ fr:{
  inst_etq:"Installation · ~5 min",inst_title:"Installer et configurer",inst_sub:"Garde la carte branchée à l'ordinateur avec le câble USB-C.",
  browser_warn:"Cette page nécessite <b>Chrome ou Edge sur un ordinateur</b>. Elle ne fonctionne pas avec Safari, Firefox ni sur mobile.",
  s0:"Carte",s1:"Installer",s2:"Clé",s3:"WiFi",s4:"Caractère",s5:"Envoyer",s6:"Parle !",
- p0_t:"Quelle carte as-tu ?",p0_n:"Si tu n'en as pas encore, prends la première.",soon:"bientôt",expe:"expérimental",proto_t:"Prototype",proto:"Les premiers appareils sont en test. Le firmware est expérimental : certaines choses peuvent ne pas encore marcher.",
+ p0_t:"Quelle carte as-tu ?",p0_n:"Si tu n'en as pas encore, prends la première.",soon:"bientôt",get_etq:"L'obtenir",get_title:"Trois pièces, à toi de choisir.",get_sub:"Tu achètes la carte toi-même, directement chez le fabricant. Le boîtier, tu l'imprimes ou nous l'imprimons pour toi en Suisse.",g1_t:"La carte",g1_p:"Waveshare ESP32-S3 AMOLED 1.75C. Achète-la chez Waveshare (site ou boutique officielle AliExpress). Nous ne revendons pas de cartes.",g1_b:"Voir chez Waveshare",g2_t:"Le boîtier (fichier 3D)",g2_p:"Imprime-le toi-même en PLA ou PETG, environ 60 g. Gratuit pour un usage personnel.",g3_t:"Le boîtier, imprimé",g3_p:"Prêt à l'emploi, livré en Suisse. Paiement par TWINT ou carte.",g3_b:"Commander",expe:"expérimental",proto_t:"Prototype",proto:"Les premiers appareils sont en test. Le firmware est expérimental : certaines choses peuvent ne pas encore marcher.",
  b175_d:"Ronde, aluminium, deux micros. La carte du boîtier Talkpetlab.",b18_d:"Rectangulaire, 368×448 px, avec haut-parleur.",bat_d:"Minuscule, 24 mm, écran 128 px.",
  next:"Suivant",back:"Retour",installed:"C'est installé",
  p1_t:"Installer le logiciel",p1_l1:"Branche la carte à l'ordinateur avec le câble USB-C.",p1_l2:"Clique sur le bouton et choisis le port qui apparaît (souvent \"USB JTAG/serial debug unit\" ou \"ESP32-S3\").",p1_l3:"Confirme et attends environ une minute sans débrancher.",
