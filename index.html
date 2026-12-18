@@ -328,6 +328,21 @@
     .ventana{grid-template-columns:minmax(0,1fr)}.barra{min-width:0}.barra .menu{min-width:0;margin-left:8px}.barra .menu a{padding:0 12px}
   @media (max-width:1480px){.estado-chip{display:none}}@media (max-width:1180px){.kbd{display:none}}
   @media (max-width:980px){.desk{padding:0}.ventana{border-radius:0;grid-template-rows:auto auto 48px}.barra{flex-wrap:wrap;padding:14px 18px;gap:12px}.barra .menu{order:3;flex-basis:100%;margin:0;height:44px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.barra .der{margin-left:auto}.hero .wrap{grid-template-columns:1fr}.escena{border-left:0;padding:0}#pane .wrap,.stats{padding:0 20px}}
+  .placas{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .placa-chip{display:inline-flex;gap:6px;align-items:center;border:1px solid #e3e6ee;background:#fafbfd;border-radius:12px;corner-shape:superellipse(1.6);padding:7px 12px;font-size:14px;color:#11131c}
+  .placa-chip b{font-weight:600}.placa-chip i{font-style:normal;font-size:12px;color:var(--acento);background:#eaf4ff;border-radius:8px;padding:2px 7px}
+  .placa-chip:nth-child(n+2) i{color:#6b7080;background:#f0f1f5}
+  .celda .acc2{margin-top:18px}
+  a.comprar.pendiente{opacity:.55;pointer-events:auto}
+  .lang{position:relative}
+  .lang-btn{display:flex;align-items:center;gap:8px;border:1px solid #e3e6ee;background:#fff;border-radius:14px;corner-shape:superellipse(1.6);padding:8px 12px;font:600 14px inherit;font-family:inherit;color:#11131c;cursor:pointer}
+  .lang-btn:hover{background:#fafbfd}.lang-btn .chev{color:#6b7080}
+  .flag{display:inline-flex;width:22px;height:15px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.08);flex:none}.flag svg{width:100%;height:100%}
+  .lang-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:200px;background:#fff;border:1px solid #e3e6ee;border-radius:18px;corner-shape:superellipse(1.6);box-shadow:0 20px 50px -20px rgba(20,30,70,.3);padding:6px;z-index:50;display:flex;flex-direction:column}
+  .lang-menu[hidden]{display:none}
+  .lang-menu button{display:flex;align-items:center;gap:10px;background:none;border:0;border-radius:12px;padding:9px 10px;font:500 15px inherit;font-family:inherit;color:#11131c;cursor:pointer;text-align:left}
+  .lang-menu button i{margin-left:auto;font-style:normal;font-size:12px;color:#8a8fa0;font-family:ui-monospace,Consolas,monospace}
+  .lang-menu button:hover{background:#f4f6fa}.lang-menu button.on{background:#eaf4ff;color:var(--acento)}
 </style>
 </head>
 <body>
@@ -340,7 +355,7 @@
     <a href="#install" data-sec="install"><span data-i18n="nav_install"></span><i>7</i></a>
     <a href="#faq" data-sec="faq"><span data-i18n="nav_faq"></span><i>6</i></a>
     <a href="guia.html"><span data-i18n="nav_guide"></span><i>↗</i></a>
-  </nav><div class="der"><span class="estado-chip mono"><i></i><span data-i18n="proto_t"></span> · v0.1</span><div class="idiomas" id="idiomas"><button data-l="en">EN</button><button data-l="es">ES</button><button data-l="de">DE</button><button data-l="fr">FR</button></div><button class="kbd mono" id="abrirPaleta">Ctrl K</button><a class="ico avatar" href="https://github.com/talkpetlab/web" target="_blank" rel="noopener" title="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a></div></div>
+  </nav><div class="der"><span class="estado-chip mono"><i></i><span data-i18n="proto_t"></span> · v0.1</span><div class="lang" id="lang"><button class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false"><span class="flag" id="langFlag"><svg viewBox="0 0 60 30" preserveAspectRatio="none"><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" stroke="#C8102E" stroke-width="2"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></span><span id="langCode">EN</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="lang-menu" id="idiomas" role="listbox" hidden><button data-l="en" role="option"><span class="flag"><svg viewBox="0 0 60 30" preserveAspectRatio="none"><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" stroke="#C8102E" stroke-width="2"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></span><span>English</span><i>EN</i></button><button data-l="es" role="option"><span class="flag"><svg viewBox="0 0 3 2" preserveAspectRatio="none"><rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/></svg></span><span>Español</span><i>ES</i></button><button data-l="de" role="option"><span class="flag"><svg viewBox="0 0 5 3" preserveAspectRatio="none"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></span><span>Deutsch</span><i>DE</i></button><button data-l="fr" role="option"><span class="flag"><svg viewBox="0 0 3 2" preserveAspectRatio="none"><rect width="1" height="2" fill="#002395"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ED2939"/></svg></span><span>Français</span><i>FR</i></button></div></div><button class="kbd mono" id="abrirPaleta">Ctrl K</button><a class="ico avatar" href="https://github.com/talkpetlab/web" target="_blank" rel="noopener" title="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a></div></div>
 <div class="interior">
 
 <main id="pane">
@@ -370,10 +385,10 @@
   <h2 data-i18n="need_title"></h2>
   <p class="sub" data-i18n="need_sub"></p>
   <div class="bento">
-    <div class="celda c-a"><span class="num">01</span><span class="precio">≈ CHF 35</span><h3 data-i18n="c1_t"></h3><p data-i18n="c1_p"></p></div>
-    <div class="celda c-b"><span class="num">02</span><span class="precio">≈ 60 g PLA</span><h3 data-i18n="c2_t"></h3><p data-i18n="c2_p"></p></div>
+    <div class="celda c-a"><span class="num">01</span><h3 data-i18n="c1_t"></h3><p data-i18n="c1_p"></p><div class="placas"><span class="placa-chip"><b>Waveshare AMOLED 1.75C</b> <i data-i18n="rec"></i></span><span class="placa-chip"><b>Waveshare AMOLED 1.8</b> <i data-i18n="expe"></i></span><span class="placa-chip"><b>M5Stack AtomS3R + Echo Base</b> <i data-i18n="expe"></i></span></div></div>
+    <div class="celda c-b"><span class="num">02</span><h3 data-i18n="c2_t"></h3><p data-i18n="c2_p"></p><div class="acc2"><a class="btn pri comprar" href="#get"><span data-i18n="buy_body"></span><span class="pronto"> · <span data-i18n="soon"></span></span></a></div></div>
     <div class="celda c-c"><span class="num">03</span><h3 data-i18n="c3_t"></h3><p data-i18n="c3_p"></p></div>
-    <div class="celda c-d"><span class="num">04</span><span class="precio" data-i18n="c4_price"></span><h3 data-i18n="c4_t"></h3><p data-i18n="c4_p"></p></div>
+    <div class="celda c-d"><span class="num">04</span><h3 data-i18n="c4_t"></h3><p data-i18n="c4_p"></p></div>
     <div class="celda c-e"><span class="num">05</span><h3 data-i18n="c5_t"></h3><p data-i18n="c5_p"></p></div>
   </div>
 </div></section>
@@ -385,7 +400,7 @@
   <div class="tienda">
     <div class="celda"><span class="num">A</span><h3 data-i18n="g1_t"></h3><p data-i18n="g1_p"></p><div class="acc2"><a class="btn pri" href="https://www.waveshare.com/product/esp32-s3-touch-amoled-1.75c.htm" target="_blank" rel="noopener" data-i18n="g1_b"></a></div></div>
     <div class="celda"><span class="num">B</span><h3 data-i18n="g2_t"></h3><p data-i18n="g2_p"></p><div class="acc2"><span class="btn sec">Printables · <span data-i18n="soon"></span></span> <span class="btn sec">MakerWorld · <span data-i18n="soon"></span></span></div></div>
-    <div class="celda"><span class="num">C</span><h3 data-i18n="g3_t"></h3><p data-i18n="g3_p"></p><div class="acc2"><span class="btn sec"><span data-i18n="g3_b"></span> · <span data-i18n="soon"></span></span></div></div>
+    <div class="celda"><span class="num">C</span><h3 data-i18n="g3_t"></h3><p data-i18n="g3_p"></p><div class="acc2"><a class="btn sec comprar" href="#get"><span data-i18n="g3_b"></span><span class="pronto"> · <span data-i18n="soon"></span></span></a></div></div>
   </div>
 </div></section>
 
@@ -546,7 +561,7 @@ en:{
  hero_b1:"German, English, French, Italian, Spanish",hero_b2:"Levels A2 to C1",hero_b3:"One correction at a time, no lectures",hero_b4:"Exam mode: Goethe, telc, DELF…",
  hero_cta1:"Install now",hero_cta2:"What do I need?",
  need_etq:"Hardware",need_title:"What you need",need_sub:"Talkpetlab is a 3D-printed body plus software. The board with screen, microphones and speaker comes straight from its maker.",
- c1_t:"The board",c1_p:"Waveshare ESP32-S3-Touch-AMOLED-1.75C: round, aluminium, two microphones and a speaker. The version without battery is enough.",
+ c1_t:"The board",c1_p:"Three boards work, all with a screen, microphones and a speaker. You pick yours when you install.",rec:"recommended",buy_body:"Buy the printed body",
  c2_t:"The body",c2_p:"A file for any 3D printer. Print it yourself, at a makerspace or with a printing service.",
  c3_t:"USB-C data cable",c3_p:"Not a charge-only cable, plus any phone charger. It stays plugged in.",
  c4_t:"A Gemini key",c4_price:"0 – CHF 10/mo",c4_p:"It talks through Google's voice AI on your own account. You can start for free.",
@@ -596,7 +611,7 @@ es:{
  hero_b1:"Alemán, inglés, francés, italiano, español",hero_b2:"Niveles A2 a C1",hero_b3:"Una corrección cada vez, sin sermones",hero_b4:"Modo examen: Goethe, telc, DELF…",
  hero_cta1:"Instalar ahora",hero_cta2:"¿Qué necesito?",
  need_etq:"Hardware",need_title:"Qué necesitas",need_sub:"Talkpetlab es un cuerpo impreso en 3D y un programa. La placa con pantalla, micrófonos y altavoz la compras directamente a su fabricante.",
- c1_t:"La placa",c1_p:"Waveshare ESP32-S3-Touch-AMOLED-1.75C: redonda, de aluminio, con dos micrófonos y altavoz. Basta la versión sin batería.",
+ c1_t:"La placa",c1_p:"Funcionan tres placas, todas con pantalla, micrófonos y altavoz. Eliges la tuya al instalar.",rec:"recomendada",buy_body:"Comprar el cuerpo impreso",
  c2_t:"El cuerpo",c2_p:"Un archivo para cualquier impresora 3D. Lo imprimes tú, en un makerspace o en un servicio de impresión.",
  c3_t:"Cable USB-C de datos",c3_p:"Que no sea solo de carga, y un cargador de móvil cualquiera. Va siempre enchufado.",
  c4_t:"Una clave de Gemini",c4_price:"0 – CHF 10/mes",c4_p:"Habla con la IA de voz de Google usando tu propia cuenta. Puedes empezar gratis.",
@@ -646,7 +661,7 @@ de:{
  hero_b1:"Deutsch, Englisch, Französisch, Italienisch, Spanisch",hero_b2:"Niveau A2 bis C1",hero_b3:"Eine Korrektur nach der anderen, ohne Belehrung",hero_b4:"Prüfungsmodus: Goethe, telc, DELF…",
  hero_cta1:"Jetzt installieren",hero_cta2:"Was brauche ich?",
  need_etq:"Hardware",need_title:"Was du brauchst",need_sub:"Talkpetlab besteht aus einem 3D-gedruckten Gehäuse und Software. Das Board mit Display, Mikrofonen und Lautsprecher kaufst du direkt beim Hersteller.",
- c1_t:"Das Board",c1_p:"Waveshare ESP32-S3-Touch-AMOLED-1.75C: rund, Aluminium, zwei Mikrofone und Lautsprecher. Die Version ohne Akku reicht.",
+ c1_t:"Das Board",c1_p:"Drei Boards funktionieren, alle mit Bildschirm, Mikrofonen und Lautsprecher. Du wählst deins bei der Installation.",rec:"empfohlen",buy_body:"Gedrucktes Gehäuse kaufen",
  c2_t:"Das Gehäuse",c2_p:"Eine Datei für jeden 3D-Drucker. Selbst drucken, im Makerspace oder bei einem Druckservice.",
  c3_t:"USB-C-Datenkabel",c3_p:"Kein reines Ladekabel, dazu ein beliebiges Handy-Netzteil. Er bleibt immer eingesteckt.",
  c4_t:"Ein Gemini-Schlüssel",c4_price:"0 – CHF 10/Mt.",c4_p:"Er spricht über Googles Sprach-KI mit deinem eigenen Konto. Du kannst gratis starten.",
@@ -696,7 +711,7 @@ fr:{
  hero_b1:"Allemand, anglais, français, italien, espagnol",hero_b2:"Niveaux A2 à C1",hero_b3:"Une correction à la fois, sans leçon de morale",hero_b4:"Mode examen : Goethe, telc, DELF…",
  hero_cta1:"Installer",hero_cta2:"De quoi ai-je besoin ?",
  need_etq:"Matériel",need_title:"Ce qu'il te faut",need_sub:"Talkpetlab, c'est un boîtier imprimé en 3D et un logiciel. La carte avec écran, micros et haut-parleur s'achète directement chez son fabricant.",
- c1_t:"La carte",c1_p:"Waveshare ESP32-S3-Touch-AMOLED-1.75C : ronde, en aluminium, deux micros et un haut-parleur. La version sans batterie suffit.",
+ c1_t:"La carte",c1_p:"Trois cartes fonctionnent, toutes avec écran, micros et haut-parleur. Tu choisis la tienne à l'installation.",rec:"recommandée",buy_body:"Acheter le boîtier imprimé",
  c2_t:"Le boîtier",c2_p:"Un fichier pour n'importe quelle imprimante 3D. Imprime-le toi-même, dans un makerspace ou via un service d'impression.",
  c3_t:"Câble USB-C de données",c3_p:"Pas un câble de charge seule, plus un chargeur de téléphone. Il reste branché.",
  c4_t:"Une clé Gemini",c4_price:"0 – CHF 10/mois",c4_p:"Il parle via l'IA vocale de Google avec ton propre compte. Tu peux commencer gratuitement.",
@@ -756,11 +771,11 @@ function aplicarIdioma(l) {
   document.querySelectorAll('[data-i18n]').forEach(e => e.textContent = t(e.dataset.i18n));
   document.querySelectorAll('[data-i18n-html]').forEach(e => e.innerHTML = t(e.dataset.i18nHtml));
   document.querySelectorAll('[data-i18n-ph]').forEach(e => e.placeholder = t(e.dataset.i18nPh));
-  document.querySelectorAll('#idiomas button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+  document.querySelectorAll('#idiomas button').forEach(b => { b.classList.toggle('on', b.dataset.l === l); if (b.dataset.l === l && $('langFlag')) { $('langFlag').innerHTML = b.querySelector('.flag').innerHTML; $('langCode').textContent = l.toUpperCase(); } });
   pintarLeyenda();
   if (paso === 5) actualizarResumen();
 }
-document.querySelectorAll('#idiomas button').forEach(b => b.onclick = () => { try { localStorage.setItem('tpl_lang', b.dataset.l); } catch {} aplicarIdioma(b.dataset.l); });
+document.querySelectorAll('#idiomas button').forEach(b => b.onclick = () => { try { localStorage.setItem('tpl_lang', b.dataset.l); } catch {} aplicarIdioma(b.dataset.l); cerrarLang(); });
 
 const $ = (id) => document.getElementById(id);
 const PI = Math.PI;
@@ -1097,6 +1112,17 @@ async function escuchar() {
 document.querySelectorAll('.escuchar').forEach(b => b.onclick = escuchar);
 
 addEventListener('scroll', () => { const h = document.documentElement; $('prog').style.width = (100 * h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) + '%'; }, { passive: true });
+// ---------- Desplegable de idioma ----------
+function cerrarLang(){ const m = document.getElementById('idiomas'); if (m) { m.hidden = true; document.getElementById('langBtn').setAttribute('aria-expanded','false'); } }
+document.getElementById('langBtn').onclick = e => { e.stopPropagation(); const m = document.getElementById('idiomas'); m.hidden = !m.hidden; e.currentTarget.setAttribute('aria-expanded', String(!m.hidden)); };
+document.addEventListener('click', e => { if (!e.target.closest('#lang')) cerrarLang(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarLang(); });
+// ---------- Compra del cuerpo: pega aquí el Paylink de Payrexx cuando exista ----------
+const PAYLINK = '';
+document.querySelectorAll('a.comprar').forEach(a => {
+  if (PAYLINK) { a.href = PAYLINK; a.target = '_blank'; a.rel = 'noopener'; a.querySelector('.pronto')?.remove(); }
+  else a.classList.add('pendiente');
+});
 // ---------- Ventana: reloj de Zúrich, menú activo, paleta Ctrl K ----------
 (function () {
   const r = () => { if (!$('reloj')) return; $('reloj').textContent = 'ZRH ' + new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Zurich', hour: '2-digit', minute: '2-digit' }).format(new Date()); };
