@@ -162,6 +162,24 @@
   .stats span{display:block;margin-top:12px;font:700 12px ui-monospace,Consolas,monospace;color:var(--azul2);text-transform:uppercase;letter-spacing:2px}
   #prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--azul);z-index:50;box-shadow:0 0 12px var(--azul)}
   @media (max-width:820px){.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}}
+  /* Estilo "iPhone": pastillas y esquinas continuas (squircle, ~60 % de suavizado) */
+  .btn{border-radius:999px;padding:12px 24px;font-weight:600;letter-spacing:-.2px}
+  .btn.sec{background:transparent;border:1px solid var(--azul);color:var(--azul2)}
+  .btn.sec:hover{background:rgba(255,59,48,.08)}
+  span.btn.sec{border-color:var(--borde);color:var(--suave)}
+  .celda{border-radius:34px;padding:26px}
+  .asis{border-radius:40px}
+  .faq details{border-radius:26px}
+  .op{border-radius:22px}
+  input,select,textarea{border-radius:16px}
+  .aviso{border-radius:20px}
+  .bur{border-radius:20px}
+  .caras button{border-radius:16px}
+  .pasos li .n{border-radius:10px}
+  pre#log{border-radius:18px}
+  .celda,.asis,.faq details,.op,input,select,textarea,.aviso,.bur,.caras button,.pasos li .n,pre#log,.celda .precio{corner-shape:superellipse(1.6)}
+  @supports (corner-shape:squircle){.celda{border-radius:44px}.asis{border-radius:52px}.faq details{border-radius:34px}.op{border-radius:28px}input,select,textarea{border-radius:20px}.aviso{border-radius:26px}}
+  body{font-family:-apple-system,"SF Pro Display","Inter","Segoe UI Variable","Segoe UI",system-ui,sans-serif}
 </style>
 </head>
 <body>
