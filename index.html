@@ -366,6 +366,16 @@
   .gratis{display:inline-block;align-self:flex-start;width:max-content;margin-top:10px;font-size:13px;font-weight:600;color:#15803d;background:#e8f8ee;border-radius:9px;corner-shape:superellipse(1.6);padding:4px 10px}
   .tienda .acc2{align-items:center}.tienda .acc2 .btn{padding:9px 14px}
   .pronto-txt{font-size:13px;color:#8a8fa0;white-space:nowrap}
+  .contacto{background:#fff;border:1px solid #eceef3;border-radius:34px;corner-shape:superellipse(1.6);padding:28px;display:grid;gap:16px}
+  .cf-fila{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+  .contacto label{display:block;font-size:14px;font-weight:600;margin:0 0 6px;color:#11131c}
+  .contacto input,.contacto select,.contacto textarea{width:100%;box-sizing:border-box;border:1px solid #e3e6ee;padding:12px 14px;font-size:15px}
+  .contacto textarea{resize:vertical;min-height:120px}
+  .cf-trampa{position:absolute;left:-9999px;opacity:0;width:1px;height:1px}
+  .cf-pie{display:flex;gap:14px;align-items:center}
+  .cf-estado{font-size:14px;color:#6b7080}.cf-estado.ok{color:#15803d}.cf-estado.mal{color:#dc2626}
+  .cf-nota{font-size:13px;color:#8a8fa0;margin:0}.cf-nota a{color:inherit}
+  @media (max-width:760px){.cf-fila{grid-template-columns:1fr}.contacto{padding:20px}}
 </style>
 </head>
 <body>
@@ -377,6 +387,7 @@
     <a href="#get" data-sec="get"><span data-i18n="get_etq"></span><i>3</i></a>
     <a href="#install" data-sec="install"><span data-i18n="nav_install"></span><i>7</i></a>
     <a href="#faq" data-sec="faq"><span data-i18n="nav_faq"></span><i>6</i></a>
+    <a href="#contact" data-sec="contact"><span data-i18n="nav_contact"></span><i></i></a>
     <a href="guia.html"><span data-i18n="nav_guide"></span><i>↗</i></a>
   </nav><div class="der"><span class="estado-chip mono"><i></i><span data-i18n="proto_t"></span> · v0.1</span><div class="lang" id="lang"><button class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false"><span class="flag" id="langFlag"><svg viewBox="0 0 60 30" preserveAspectRatio="none"><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" stroke="#C8102E" stroke-width="2"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></span><span id="langCode">EN</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="lang-menu" id="idiomas" role="listbox" hidden><button data-l="en" role="option"><span class="flag"><svg viewBox="0 0 60 30" preserveAspectRatio="none"><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" stroke="#C8102E" stroke-width="2"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></span><span>English</span><i>EN</i></button><button data-l="es" role="option"><span class="flag"><svg viewBox="0 0 3 2" preserveAspectRatio="none"><rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/></svg></span><span>Español</span><i>ES</i></button><button data-l="de" role="option"><span class="flag"><svg viewBox="0 0 5 3" preserveAspectRatio="none"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></span><span>Deutsch</span><i>DE</i></button><button data-l="fr" role="option"><span class="flag"><svg viewBox="0 0 3 2" preserveAspectRatio="none"><rect width="1" height="2" fill="#002395"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ED2939"/></svg></span><span>Français</span><i>FR</i></button></div></div><a class="ico avatar" href="https://github.com/talkpetlab/web" target="_blank" rel="noopener" title="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a></div></div>
 <div class="interior">
@@ -567,6 +578,23 @@
   </div>
 </div></section>
 
+<section class="bloque" id="contact" style="padding-top:10px"><div class="wrap">
+  <p class="etq" data-i18n="cf_etq"></p>
+  <h2 data-i18n="cf_title"></h2>
+  <p class="sub" data-i18n="cf_sub"></p>
+  <form class="contacto" id="cf" novalidate>
+    <div class="cf-fila">
+      <div><label for="cf_nombre" data-i18n="cf_name"></label><input id="cf_nombre" name="name" autocomplete="name" required></div>
+      <div><label for="cf_email" data-i18n="cf_email"></label><input id="cf_email" name="email" type="email" autocomplete="email" required></div>
+      <div><label for="cf_tema" data-i18n="cf_topic"></label><select id="cf_tema" name="topic"><option value="question" data-i18n="cf_t1"></option><option value="order" data-i18n="cf_t2"></option><option value="collab" data-i18n="cf_t3"></option><option value="other" data-i18n="cf_t4"></option></select></div>
+    </div>
+    <div><label for="cf_msg" data-i18n="cf_msg"></label><textarea id="cf_msg" name="message" rows="5" required data-i18n-ph="cf_msg_ph"></textarea></div>
+    <input type="checkbox" name="botcheck" class="cf-trampa" tabindex="-1" autocomplete="off">
+    <div class="cf-pie"><button class="btn pri" id="cf_btn" type="submit" data-i18n="cf_send"></button><span id="cf_estado" class="cf-estado"></span></div>
+    <p class="cf-nota" data-i18n-html="cf_note"></p>
+  </form>
+</div></section>
+
 <section class="bloque nota-final"><div class="wrap"><div data-i18n-html="foot"></div></div></section>
 </main>
 </div>
@@ -577,7 +605,7 @@
 <script>
 const T = {
 en:{
- nav_home:"Overview",nav_need:"What you need",nav_install:"Install",nav_faq:"FAQ",nav_guide:"Guide",
+ nav_home:"Overview",nav_need:"What you need",nav_install:"Install",nav_faq:"FAQ",nav_guide:"Guide",nav_contact:"Contact",cf_etq:"Contact",cf_title:"Écris-nous",cf_sub:"Questions, commande d'un boîtier imprimé, une idée ou un bug. Nous répondons par e-mail, en général sous quelques jours.",cf_name:"Nom",cf_email:"E-mail",cf_topic:"Sujet",cf_t1:"Une question",cf_t2:"Commande du boîtier imprimé",cf_t3:"Collaboration",cf_t4:"Autre chose",cf_msg:"Message",cf_msg_ph:"Dis-nous ce dont tu as besoin…",cf_send:"Envoyer",cf_sending:"Envoi…",cf_ok:"Envoyé. Merci, nous te répondons bientôt.",cf_err:"L'envoi a échoué. Réessaie dans un instant.",cf_fill:"Indique ton nom, un e-mail valide et un message.",cf_off:"Le formulaire ouvre bientôt. En attendant, les questions techniques vont sur GitHub.",cf_note:"Nous utilisons ton e-mail uniquement pour répondre. Le formulaire est transmis par <a href=\"https://web3forms.com\" target=\"_blank\" rel=\"noopener\">Web3Forms</a>. Problèmes techniques : <a href=\"https://github.com/talkpetlab/web/issues\" target=\"_blank\" rel=\"noopener\">GitHub issues</a> (public).",nav_contact:"Contact",cf_etq:"Contact",cf_title:"Write to us",cf_sub:"Questions, an order for a printed body, an idea or a bug. We answer by email, usually within a few days.",cf_name:"Name",cf_email:"Email",cf_topic:"About",cf_t1:"A question",cf_t2:"Printed body order",cf_t3:"Collaboration",cf_t4:"Something else",cf_msg:"Message",cf_msg_ph:"Tell us what you need…",cf_send:"Send",cf_sending:"Sending…",cf_ok:"Sent. Thanks, we'll get back to you.",cf_err:"It didn't go through. Try again in a moment.",cf_fill:"Fill in your name, a valid email and a message.",cf_off:"The form opens soon. Until then, technical questions go on GitHub.",cf_note:"We only use your email to reply. The form is delivered by <a href=\"https://web3forms.com\" target=\"_blank\" rel=\"noopener\">Web3Forms</a>. Technical problems: <a href=\"https://github.com/talkpetlab/web/issues\" target=\"_blank\" rel=\"noopener\">GitHub issues</a> (public).",
  hero_kicker:"AI language companion",
  hero_title:'Speak every day.<br><span class="grad">It listens. It corrects.</span>',
  hero_lead:"A small talking companion for your desk. It chats with you by voice in the language you are learning and gently fixes your mistakes. No app, no screen time: just talk.",
@@ -627,7 +655,7 @@ en:{
  sum:"You're about to save:",sum_board:"board",sum_voice:"voice",sum_key:"key",hidden:"hidden",chars:"characters"
 },
 es:{
- nav_home:"Inicio",nav_need:"Qué necesitas",nav_install:"Instalar",nav_faq:"Preguntas",nav_guide:"Guía",
+ nav_home:"Inicio",nav_need:"Qué necesitas",nav_install:"Instalar",nav_faq:"Preguntas",nav_guide:"Guía",nav_contact:"Contacto",cf_etq:"Contacto",cf_title:"Escríbenos",cf_sub:"Dudas, un pedido del cuerpo impreso, una idea o un fallo. Respondemos por email, normalmente en pocos días.",cf_name:"Nombre",cf_email:"Email",cf_topic:"Sobre",cf_t1:"Una duda",cf_t2:"Pedido del cuerpo impreso",cf_t3:"Colaboración",cf_t4:"Otra cosa",cf_msg:"Mensaje",cf_msg_ph:"Cuéntanos qué necesitas…",cf_send:"Enviar",cf_sending:"Enviando…",cf_ok:"Enviado. Gracias, te respondemos pronto.",cf_err:"No se ha podido enviar. Prueba otra vez en un momento.",cf_fill:"Pon tu nombre, un email válido y un mensaje.",cf_off:"El formulario se abre pronto. Mientras, las dudas técnicas van a GitHub.",cf_note:"Solo usamos tu email para responderte. El formulario lo entrega <a href=\"https://web3forms.com\" target=\"_blank\" rel=\"noopener\">Web3Forms</a>. Problemas técnicos: <a href=\"https://github.com/talkpetlab/web/issues\" target=\"_blank\" rel=\"noopener\">GitHub issues</a> (público).",
  hero_kicker:"Compañero de idiomas con IA",
  hero_title:'Habla cada día.<br><span class="grad">Te escucha. Te corrige.</span>',
  hero_lead:"Un pequeño compañero de escritorio que conversa contigo por voz en el idioma que aprendes y te corrige con tacto. Sin apps ni pantallas: solo hablas.",
@@ -677,7 +705,7 @@ es:{
  sum:"Vas a guardar:",sum_board:"placa",sum_voice:"voz",sum_key:"clave",hidden:"oculto",chars:"caracteres"
 },
 de:{
- nav_home:"Übersicht",nav_need:"Was du brauchst",nav_install:"Installieren",nav_faq:"Fragen",nav_guide:"Anleitung",
+ nav_home:"Übersicht",nav_need:"Was du brauchst",nav_install:"Installieren",nav_faq:"Fragen",nav_guide:"Anleitung",nav_contact:"Kontakt",cf_etq:"Kontakt",cf_title:"Schreib uns",cf_sub:"Fragen, eine Bestellung des gedruckten Gehäuses, eine Idee oder ein Fehler. Wir antworten per E-Mail, meist innert weniger Tage.",cf_name:"Name",cf_email:"E-Mail",cf_topic:"Thema",cf_t1:"Eine Frage",cf_t2:"Bestellung gedrucktes Gehäuse",cf_t3:"Zusammenarbeit",cf_t4:"Etwas anderes",cf_msg:"Nachricht",cf_msg_ph:"Erzähl uns, was du brauchst…",cf_send:"Senden",cf_sending:"Wird gesendet…",cf_ok:"Gesendet. Danke, wir melden uns.",cf_err:"Hat nicht geklappt. Versuch es gleich nochmal.",cf_fill:"Gib deinen Namen, eine gültige E-Mail und eine Nachricht ein.",cf_off:"Das Formular öffnet bald. Bis dahin: technische Fragen auf GitHub.",cf_note:"Wir nutzen deine E-Mail nur für die Antwort. Das Formular wird von <a href=\"https://web3forms.com\" target=\"_blank\" rel=\"noopener\">Web3Forms</a> zugestellt. Technische Probleme: <a href=\"https://github.com/talkpetlab/web/issues\" target=\"_blank\" rel=\"noopener\">GitHub Issues</a> (öffentlich).",
  hero_kicker:"KI-Sprachbegleiter",
  hero_title:'Sprich jeden Tag.<br><span class="grad">Er hört zu. Er korrigiert.</span>',
  hero_lead:"Ein kleiner sprechender Begleiter für deinen Schreibtisch. Er unterhält sich per Stimme in der Sprache, die du lernst, und verbessert deine Fehler mit Gefühl. Keine App, kein Bildschirm: einfach reden.",
@@ -1181,6 +1209,26 @@ async function paisPorIP(){
   PAIS_IP = c; try { sessionStorage.setItem('tpl_pais', c); } catch {}
   pintarPais(document.documentElement.lang || 'en');
 }
+// ---------- Formulario de contacto (Web3Forms). Pega aquí la Access Key que te mandan por email ----------
+const WEB3FORMS_KEY = '';
+(() => {
+  const f = $('cf'); if (!f) return;
+  const est = (k, ok) => { $('cf_estado').textContent = t(k); $('cf_estado').className = 'cf-estado' + (ok === true ? ' ok' : ok === false ? ' mal' : ''); };
+  f.onsubmit = async e => {
+    e.preventDefault();
+    if (!WEB3FORMS_KEY) return est('cf_off');
+    const n = $('cf_nombre').value.trim(), m = $('cf_email').value.trim(), x = $('cf_msg').value.trim();
+    if (!n || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m) || x.length < 5) return est('cf_fill', false);
+    $('cf_btn').disabled = true; est('cf_sending');
+    try {
+      const tema = $('cf_tema').selectedOptions[0].textContent;
+      const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: 'Talkpetlab · ' + tema, from_name: 'Talkpetlab web', name: n, email: m, replyto: m, topic: tema, message: x, language: LANG, botcheck: f.botcheck.checked }) });
+      const j = await r.json();
+      if (j.success) { f.reset(); est('cf_ok', true); } else est('cf_err', false);
+    } catch { est('cf_err', false); } finally { $('cf_btn').disabled = false; }
+  };
+})();
 // ---------- Compra del cuerpo: pega aquí el Paylink de Payrexx cuando exista ----------
 const PAYLINK = '';
 document.querySelectorAll('a.comprar').forEach(a => {
