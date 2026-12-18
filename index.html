@@ -14,12 +14,12 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Talkpetlab: a desk companion that talks with you in the language you are learning.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M14 6h36a12 12 0 0 1 12 12v20a12 12 0 0 1-12 12H26l-12 10v-10a12 12 0 0 1-12-12V18A12 12 0 0 1 14 6z' fill='%232b46e3'/%3E%3Crect x='19' y='20' width='8' height='14' rx='4' fill='%23fff'/%3E%3Crect x='37' y='20' width='8' height='14' rx='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M14 6h36a12 12 0 0 1 12 12v20a12 12 0 0 1-12 12H26l-12 10v-10a12 12 0 0 1-12-12V18A12 12 0 0 1 14 6z' fill='%230a84ff'/%3E%3Crect x='19' y='20' width='8' height='14' rx='4' fill='%23fff'/%3E%3Crect x='37' y='20' width='8' height='14' rx='4' fill='%23fff'/%3E%3C/svg%3E">
 <script type="module" src="install-button.js"></script>
 <style>
   :root{
     --bg:#ecebe8; --bg2:#ffffff; --panel:#ffffff; --borde:#e7e6e2;
-    --texto:#171717; --suave:#737373; --azul:#171717; --azul2:#525252; --cian:#525252; --sol:#525252; --rojo:#ff3b30; --marca:#2b46e3;
+    --texto:#171717; --suave:#737373; --azul:#171717; --azul2:#525252; --cian:#525252; --sol:#525252; --rojo:#ff3b30; --marca:#0a84ff;
     --ok:#15803d; --mal:#dc2626;
   }
   *{box-sizing:border-box}
@@ -271,13 +271,13 @@
   @media (max-width:980px){.desk{padding:0}.ventana{height:auto;border-radius:0;grid-template-rows:52px auto 44px}.interior{grid-template-columns:1fr}.lado{border-right:0;border-bottom:1px solid var(--borde)}.menu{flex-direction:row;flex-wrap:wrap}#pane{overflow:visible}.hero .wrap{grid-template-columns:1fr}#pane .wrap,.stats{padding:0 20px}.barra .url{display:none}}
 
   /* ===== Estilo panel tipo Meridian (blanco, acento azul, squircle 60 %) ===== */
-  :root{--acento:#2b46e3;--acento2:#8ea0ff;--teal:#2bb3a0;--verde:#1f9d6b}
+  :root{--acento:#0a84ff;--acento2:#64b5ff;--teal:#2bb3a0;--verde:#1f9d6b}
   body{background:#eef0f4}
   .desk{padding:36px 28px}
   .ventana{background:#fff;border:1px solid #e6e8ee;border-radius:34px;corner-shape:superellipse(1.6);box-shadow:0 40px 90px -45px rgba(20,30,70,.35),0 2px 8px rgba(20,30,70,.04);grid-template-rows:76px 1fr 48px}
   .barra{display:flex;gap:28px;padding:0 30px;border-bottom:1px solid #eceef3}
   .barra .perfil svg{background:none;border:0;padding:0;width:34px;height:34px}
-  .barra .perfil b{color:var(--acento);font-size:21px;font-weight:650;letter-spacing:-.5px}.barra .perfil small{display:none}
+  .barra .perfil b span{color:var(--acento)}.barra .perfil b{color:#11131c;font-size:21px;font-weight:650;letter-spacing:-.5px}.barra .perfil small{display:none}
   .barra .menu{flex-direction:row;gap:6px;margin-left:24px;height:100%;align-items:stretch;flex:1;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
   .barra .menu::-webkit-scrollbar{display:none}
   .barra .menu a{margin-bottom:0}
@@ -290,7 +290,7 @@
   .estado-chip i{width:7px;height:7px;border-radius:50%;background:var(--verde)}
   .barra .idiomas{display:flex;border:1px solid #e3e6ee;border-radius:14px;corner-shape:superellipse(1.6);padding:3px;background:#fff}
   .barra .idiomas button{font-size:13px;padding:7px 10px;border-radius:10px;color:#6b7080}
-  .barra .idiomas button.on{background:#eef1ff;color:var(--acento)}
+  .barra .idiomas button.on{background:#eaf4ff;color:var(--acento)}
   .kbd{border-radius:10px;corner-shape:superellipse(1.6);border-color:#e3e6ee;color:#6b7080}
   .ico.avatar{width:42px;height:42px;border-radius:50%;background:#1b2550;color:#fff;border:0;corner-shape:round}
   .interior{grid-template-columns:1fr}
@@ -301,7 +301,7 @@
   .lead,.sub{color:#5b6070}
   .hero .wrap{grid-template-columns:1fr 400px;gap:0}
   .hero .wrap::after{content:none}
-  .escena{background:linear-gradient(180deg,#f4f6ff,#fff);border:0;border-left:1px solid #eceef3;border-radius:0;padding:10px 0 10px 40px;corner-shape:round}
+  .escena{background:linear-gradient(180deg,#f2f8ff,#fff);border:0;border-left:1px solid #eceef3;border-radius:0;padding:10px 0 10px 40px;corner-shape:round}
   .stats{border-block:1px solid #eceef3;padding:0 56px}
   .stats b{font-size:clamp(34px,3.4vw,46px);font-weight:700;letter-spacing:-1.6px;color:#11131c}
   .stats span{color:#8a8fa0;font-weight:500;letter-spacing:.3px;text-transform:none}
@@ -311,20 +311,20 @@
   @supports (corner-shape:squircle){.celda,.c-a{border-radius:40px}}
   .celda .num{color:var(--acento)}
   .celda .precio{color:#11131c;font-weight:650}
-  .btn.pri{background:var(--acento);color:#fff}.btn.pri:hover{background:#1f36c4}
+  .btn.pri{background:var(--acento);color:#fff}.btn.pri:hover{background:#0071e3}
   .btn.sec{border-color:#e3e6ee}
   .asis{border:1px solid #eceef3;border-radius:34px}
   .pasos{background:#fafbfd}
-  .pasos li.actual{background:#eef1ff;border-left-color:var(--acento);color:var(--acento)}
+  .pasos li.actual{background:#eaf4ff;border-left-color:var(--acento);color:var(--acento)}
   .pasos li.actual .n{background:var(--acento)}
-  .op:has(input:checked){background:#f4f6ff;border-color:var(--acento);box-shadow:0 0 0 1px var(--acento) inset}
-  input:focus,select:focus,textarea:focus{border-color:var(--acento);box-shadow:0 0 0 3px rgba(43,70,227,.12)}
-  .chip{background:#eef1ff;color:var(--acento)}
-  .aviso.azul{background:#f4f6ff;border-color:#dfe5ff}
+  .op:has(input:checked){background:#f2f8ff;border-color:var(--acento);box-shadow:0 0 0 1px var(--acento) inset}
+  input:focus,select:focus,textarea:focus{border-color:var(--acento);box-shadow:0 0 0 3px rgba(10,132,255,.12)}
+  .chip{background:#eaf4ff;color:var(--acento)}
+  .aviso.azul{background:#f2f8ff;border-color:#d6eaff}
   .faq{border-color:#eceef3;border-radius:28px}
   .faq summary::after{color:var(--acento)}
   .paleta .caja{border-radius:24px;corner-shape:superellipse(1.6)}
-  #paletaLista a.sel,#paletaLista a:hover{background:#eef1ff;color:var(--acento)}
+  #paletaLista a.sel,#paletaLista a:hover{background:#eaf4ff;color:var(--acento)}
     .ventana{grid-template-columns:minmax(0,1fr)}.barra{min-width:0}.barra .menu{min-width:0;margin-left:8px}.barra .menu a{padding:0 12px}
   @media (max-width:1480px){.estado-chip{display:none}}@media (max-width:1180px){.kbd{display:none}}
   @media (max-width:980px){.desk{padding:0}.ventana{border-radius:0;grid-template-rows:auto auto 48px}.barra{flex-wrap:wrap;padding:14px 18px;gap:12px}.barra .menu{order:3;flex-basis:100%;margin:0;height:44px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.barra .der{margin-left:auto}.hero .wrap{grid-template-columns:1fr}.escena{border-left:0;padding:0}#pane .wrap,.stats{padding:0 20px}}
@@ -333,7 +333,7 @@
 <body>
 <div id="prog"></div>
 <div class="desk"><div class="ventana">
-<div class="barra"><a class="perfil" href="#top"><svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 6h36a12 12 0 0 1 12 12v20a12 12 0 0 1-12 12H26l-12 10v-10a12 12 0 0 1-12-12V18A12 12 0 0 1 14 6z" fill="var(--marca)"/><rect x="19" y="20" width="8" height="14" rx="4" fill="#fff"/><rect x="37" y="20" width="8" height="14" rx="4" fill="#fff"/></svg><span><b>Talkpetlab</b><small data-i18n="hero_kicker"></small></span></a><nav class="menu" id="menu">
+<div class="barra"><a class="perfil" href="#top"><svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 6h36a12 12 0 0 1 12 12v20a12 12 0 0 1-12 12H26l-12 10v-10a12 12 0 0 1-12-12V18A12 12 0 0 1 14 6z" fill="var(--marca)"/><rect x="19" y="20" width="8" height="14" rx="4" fill="#fff"/><rect x="37" y="20" width="8" height="14" rx="4" fill="#fff"/></svg><span><b>Talkpet<span>lab</span></b><small data-i18n="hero_kicker"></small></span></a><nav class="menu" id="menu">
     <a href="#top" data-sec="top"><span data-i18n="nav_home"></span><i></i></a>
     <a href="#need" data-sec="need"><span data-i18n="nav_need"></span><i>5</i></a>
     <a href="#get" data-sec="get"><span data-i18n="get_etq"></span><i>3</i></a>
@@ -773,7 +773,7 @@ $('cinta').innerHTML = [...SALUDOS, ...SALUDOS, ...SALUDOS, ...SALUDOS].map(s =>
 function crearCara(canvas) {
   const g = canvas.getContext('2d'), S = canvas.width / 128;
   const st = { prox: 1500, ini: -1e6, cambio: 0, mx: 0, my: 0, ox: 0, oy: 0, estado: 'reposo', t0: performance.now() };
-  const C = { fondo: '#0d0d10', bur: '#2b46e3', bur2: '#6b80ff', ojo: '#ffffff', pupila: '#0d0d10', acento: '#8ea0ff', sol: '#8ea0ff' };
+  const C = { fondo: '#0d0d10', bur: '#0a84ff', bur2: '#5ac8fa', ojo: '#ffffff', pupila: '#0d0d10', acento: '#64b5ff', sol: '#64b5ff' };
   const rr = (x, y, w, h, r, c) => { g.fillStyle = c; g.beginPath(); g.roundRect(x*S, y*S, w*S, Math.max(.5, h)*S, Math.min(r, h/2)*S); g.fill(); };
   const circ = (x, y, r, c) => { g.fillStyle = c; g.beginPath(); g.arc(x*S, y*S, Math.max(.4, r)*S, 0, PI*2); g.fill(); };
   const arco = (x, y, r, a0, a1, w, c) => { g.strokeStyle = c; g.lineWidth = w*S; g.lineCap = 'round'; g.beginPath(); g.arc(x*S, y*S, r*S, a0, a1); g.stroke(); };
