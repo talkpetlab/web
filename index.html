@@ -1132,10 +1132,23 @@ const REDES = { github: 'https://github.com/talkpetlab/web', instagram: '', tikt
 document.querySelectorAll('#redes .red').forEach(a => { const u = REDES[a.dataset.red]; if (u) { a.href = u; a.hidden = false; } });
 // ---------- País del visitante (zona horaria o idioma del navegador; sin pedir la IP a nadie) ----------
 const TZ_PAIS = {Zurich:'CH',Madrid:'ES',Canary:'ES',Ceuta:'ES',Berlin:'DE',Busingen:'DE',Vienna:'AT',Paris:'FR',Rome:'IT',London:'GB',Dublin:'IE',Lisbon:'PT',Amsterdam:'NL',Brussels:'BE',Luxembourg:'LU',Vaduz:'LI',Monaco:'MC',Andorra:'AD',Copenhagen:'DK',Stockholm:'SE',Oslo:'NO',Helsinki:'FI',Warsaw:'PL',Prague:'CZ',Bratislava:'SK',Budapest:'HU',Ljubljana:'SI',Zagreb:'HR',Belgrade:'RS',Bucharest:'RO',Sofia:'BG',Athens:'GR',Istanbul:'TR',Kiev:'UA',Kyiv:'UA',Tallinn:'EE',Riga:'LV',Vilnius:'LT',Malta:'MT',Nicosia:'CY',Reykjavik:'IS',Moscow:'RU',New_York:'US',Chicago:'US',Denver:'US',Los_Angeles:'US',Phoenix:'US',Anchorage:'US',Honolulu:'US',Toronto:'CA',Vancouver:'CA',Montreal:'CA',Halifax:'CA',Mexico_City:'MX',Bogota:'CO',Lima:'PE',Santiago:'CL',Buenos_Aires:'AR',Sao_Paulo:'BR',Caracas:'VE',Montevideo:'UY',Tokyo:'JP',Seoul:'KR',Shanghai:'CN',Hong_Kong:'HK',Singapore:'SG',Kolkata:'IN',Calcutta:'IN',Dubai:'AE',Sydney:'AU',Melbourne:'AU',Perth:'AU',Auckland:'NZ',Johannesburg:'ZA',Cairo:'EG',Casablanca:'MA'};
+const ZONAS = {"Zurich":"Europe/Zurich","Madrid":"Europe/Madrid","Berlin":"Europe/Berlin","Vienna":"Europe/Vienna","Paris":"Europe/Paris","Rome":"Europe/Rome","London":"Europe/London","Dublin":"Europe/Dublin","Lisbon":"Europe/Lisbon","Amsterdam":"Europe/Amsterdam","Brussels":"Europe/Brussels","Luxembourg":"Europe/Luxembourg","Vaduz":"Europe/Vaduz","Monaco":"Europe/Monaco","Andorra":"Europe/Andorra","Copenhagen":"Europe/Copenhagen","Stockholm":"Europe/Stockholm","Oslo":"Europe/Oslo","Helsinki":"Europe/Helsinki","Warsaw":"Europe/Warsaw","Prague":"Europe/Prague","Bratislava":"Europe/Bratislava","Budapest":"Europe/Budapest","Ljubljana":"Europe/Ljubljana","Zagreb":"Europe/Zagreb","Belgrade":"Europe/Belgrade","Bucharest":"Europe/Bucharest","Sofia":"Europe/Sofia","Athens":"Europe/Athens","Istanbul":"Europe/Istanbul","Kyiv":"Europe/Kyiv","Tallinn":"Europe/Tallinn","Riga":"Europe/Riga","Vilnius":"Europe/Vilnius","Malta":"Europe/Malta","Reykjavik":"Atlantic/Reykjavik","New_York":"America/New_York","Toronto":"America/Toronto","Mexico_City":"America/Mexico_City","Bogota":"America/Bogota","Lima":"America/Lima","Santiago":"America/Santiago","Buenos_Aires":"America/Argentina/Buenos_Aires","Sao_Paulo":"America/Sao_Paulo","Caracas":"America/Caracas","Montevideo":"America/Montevideo","Tokyo":"Asia/Tokyo","Seoul":"Asia/Seoul","Shanghai":"Asia/Shanghai","Singapore":"Asia/Singapore","Kolkata":"Asia/Kolkata","Dubai":"Asia/Dubai","Sydney":"Australia/Sydney","Auckland":"Pacific/Auckland","Johannesburg":"Africa/Johannesburg","Cairo":"Africa/Cairo","Casablanca":"Africa/Casablanca"};
 function paisVisitante(){
-  try { const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; const c = TZ_PAIS[tz.split('/').pop()]; if (c) return c; } catch {}
-  for (const l of (navigator.languages || [navigator.language])) { const m = /-([A-Z]{2})$/i.exec(l || ''); if (m) return m[1].toUpperCase(); }
-  return '';
+  // Windows agrupa varias zonas (p. ej. "Romance": Madrid, París, Bruselas...) y el navegador da una sola.
+  // Por eso: si el idioma del navegador trae país (es-ES, de-CH...) y ese país tiene la misma hora que el visitante, manda el idioma.
+  let tzPais = '';
+  try { const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; tzPais = TZ_PAIS[tz.split('/').pop()] || ''; } catch {}
+  const off = d => { try { const p = new Intl.DateTimeFormat('en-US', { timeZone: d, timeZoneName: 'shortOffset' }).formatToParts(new Date()).find(x => x.type === 'timeZoneName').value; return p; } catch { return null; } };
+  const mio = off(Intl.DateTimeFormat().resolvedOptions().timeZone);
+  const zonaDe = c => { for (const [k, v] of Object.entries(TZ_PAIS)) if (v === c) return Object.keys(ZONAS).includes(k) ? ZONAS[k] : null; return null; };
+  for (const l of (navigator.languages || [navigator.language])) {
+    const m = /-([A-Z]{2})$/i.exec(l || ''); if (!m) continue;
+    const c = m[1].toUpperCase();
+    if (c === tzPais) return c;
+    const z = zonaDe(c);
+    if (!tzPais || (z && off(z) === mio)) return c;
+  }
+  return tzPais;
 }
 function pintarPais(lang){
   const c = paisVisitante(); if (!c) return;
