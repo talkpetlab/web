@@ -265,9 +265,11 @@
         <h3 data-i18n="p3_t"></h3>
         <p class="nota" data-i18n="p3_n"></p>
         <div class="fila">
-          <div><label for="ssid" data-i18n="ssid_l"></label><input id="ssid" autocomplete="off"></div>
+          <div><label for="ssid" data-i18n="ssid_l"></label><select id="redSel" style="display:none;margin-bottom:8px"></select><input id="ssid" autocomplete="off"></div>
           <div><label for="pass" data-i18n="pass_l"></label><input id="pass" type="password" autocomplete="off"></div>
         </div>
+        <div class="acc" style="margin-top:12px"><button class="btn sec" id="buscarRedes" data-i18n="scan_b"></button><span class="estado" id="estadoRedes"></span></div>
+        <p class="nota" data-i18n="scan_note"></p>
         <div class="acc"><button class="btn sec" data-ant data-i18n="back"></button><button class="btn pri der" data-sig data-i18n="next"></button></div>
       </div>
 
@@ -283,7 +285,7 @@
           <div><label for="ayuda" data-i18n="help_l"></label>
             <select id="ayuda"><option value="en" data-i18n="L_en"></option><option value="es" data-i18n="L_es"></option><option value="de" data-i18n="L_de"></option><option value="fr" data-i18n="L_fr"></option><option value="it" data-i18n="L_it"></option><option value="ca" data-i18n="L_ca"></option></select></div>
           <div><label for="voz" data-i18n-html="voice_l"></label>
-            <select id="voz"><option>Puck</option><option>Charon</option><option>Kore</option><option>Fenrir</option><option>Aoede</option></select></div>
+            <div style="display:flex;gap:8px"><select id="voz"><option>Puck</option><option>Charon</option><option>Kore</option><option>Fenrir</option><option>Aoede</option></select><button class="btn sec escuchar" type="button" title="▶">▶</button></div></div>
         </div>
         <div class="fila">
           <div><label for="nombre" data-i18n-html="name_l"></label><input id="nombre" autocomplete="off" data-i18n-ph="name_ph"></div>
@@ -296,6 +298,7 @@
           <label class="op"><input type="radio" name="estilo" value="profe"><b data-i18n="ch2_t"></b><span data-i18n="ch2_d"></span></label>
           <label class="op"><input type="radio" name="estilo" value="charla"><b data-i18n="ch3_t"></b><span data-i18n="ch3_d"></span></label>
         </div>
+        <div class="acc" style="margin-top:12px"><button class="btn sec escuchar" type="button" data-i18n="listen_b"></button><span class="estado" id="estadoVoz"></span></div>
         <label for="temas" data-i18n-html="topics_l"></label>
         <input id="temas" data-i18n-ph="topics_ph">
         <details><summary data-i18n="prompt_sum"></summary>
@@ -399,7 +402,7 @@ en:{
  q5:"It doesn't answer. What now?",a5:"Look at its face. Asleep? Tap it. Thinking forever? Check the WiFi. Nothing at all? Unplug it and plug it back in. If that fails, repeat the Send step: a wrong key or WiFi password is the most common cause.",
  q6:"How do I update it?",a6:"Repeat the Install step. If you choose not to erase the board, your settings are kept.",
  foot:"Talkpetlab is an independent project, not affiliated with Google or Waveshare. \"Gemini\" is a trademark of Google LLC. The board is a Waveshare product that you buy directly from them; Talkpetlab provides the 3D-printed body and the software. Installer: <a href=\"https://github.com/esphome/esp-web-tools\" target=\"_blank\" rel=\"noopener\">ESP Web Tools</a> (Apache-2.0).",
- e_paste:"Paste your key first.",e_checking:"Checking…",e_keyok:"✓ Valid key",e_keybad:"✗ Google rejects this key ({x}). Check it's copied completely.",
+ e_paste:"Paste your key first.",e_checking:"Checking…",e_keyok:"✓ Valid key",scan_b:"Search networks",scan_ing:"Searching… (choose the device if asked)",scan_n:"✓ {x} networks found",scan_none:"✗ No networks found. Type the name by hand.",scan_other:"Other (type it below)",scan_note:"The device must be connected by USB.",listen_b:"▶ Listen to voice and character",listen_ing:"Generating sample…",e_needkey:"Check your key first (step 3).",e_tts:"✗ Couldn't generate the sample ({x}).",e_keybad:"✗ Google rejects this key ({x}). Check it's copied completely.",
  e_missing:"WiFi or key missing.",e_browser:"Use Chrome or Edge on a computer.",e_sending:"Sending…",e_noconfirm:"The device didn't confirm \"{x}\". Is it installed?",e_saved:"✓ Saved. Restarting now.",
  sum:"You're about to save:",sum_board:"board",sum_voice:"voice",sum_key:"key",hidden:"hidden",chars:"characters"
 },
@@ -449,7 +452,7 @@ es:{
  q5:"No contesta. ¿Qué hago?",a5:"Mira su cara. ¿Dormido? Tócalo. ¿Pensando sin parar? Revisa el WiFi. ¿Nada? Desenchúfalo y vuelve a enchufarlo. Si no basta, repite el paso Enviar: lo más habitual es una clave o contraseña de WiFi errónea.",
  q6:"¿Cómo lo actualizo?",a6:"Repite el paso Instalar. Si eliges no borrar la placa, conserva tu configuración.",
  foot:"Talkpetlab es un proyecto independiente, sin relación con Google ni Waveshare. \"Gemini\" es una marca de Google LLC. La placa es un producto de Waveshare que compras directamente a ellos; Talkpetlab aporta el cuerpo impreso en 3D y el programa. Instalador: <a href=\"https://github.com/esphome/esp-web-tools\" target=\"_blank\" rel=\"noopener\">ESP Web Tools</a> (Apache-2.0).",
- e_paste:"Pega primero tu clave.",e_checking:"Comprobando…",e_keyok:"✓ Clave válida",e_keybad:"✗ Google no acepta esta clave ({x}). Comprueba que esté copiada entera.",
+ e_paste:"Pega primero tu clave.",e_checking:"Comprobando…",e_keyok:"✓ Clave válida",scan_b:"Buscar redes",scan_ing:"Buscando… (elige el aparato si te lo pide)",scan_n:"✓ {x} redes encontradas",scan_none:"✗ No se encontraron redes. Escribe el nombre a mano.",scan_other:"Otra (escríbela abajo)",scan_note:"El aparato tiene que estar conectado por USB.",listen_b:"▶ Escuchar voz y carácter",listen_ing:"Generando muestra…",e_needkey:"Comprueba antes tu clave (paso 3).",e_tts:"✗ No se pudo generar la muestra ({x}).",e_keybad:"✗ Google no acepta esta clave ({x}). Comprueba que esté copiada entera.",
  e_missing:"Faltan el WiFi o la clave.",e_browser:"Usa Chrome o Edge en un ordenador.",e_sending:"Enviando…",e_noconfirm:"El aparato no confirmó \"{x}\". ¿Está instalado?",e_saved:"✓ Guardado. Se está reiniciando.",
  sum:"Vas a guardar:",sum_board:"placa",sum_voice:"voz",sum_key:"clave",hidden:"oculto",chars:"caracteres"
 },
@@ -499,7 +502,7 @@ de:{
  q5:"Er antwortet nicht. Was tun?",a5:"Schau auf sein Gesicht. Schläft er? Antippen. Denkt er endlos? WLAN prüfen. Gar nichts? Aus- und wieder einstecken. Hilft das nicht, wiederhole den Schritt Senden: meist ist der Schlüssel oder das WLAN-Passwort falsch.",
  q6:"Wie aktualisiere ich ihn?",a6:"Wiederhole den Schritt Installieren. Wenn du das Board nicht löschst, bleiben deine Einstellungen erhalten.",
  foot:"Talkpetlab ist ein unabhängiges Projekt und nicht mit Google oder Waveshare verbunden. \"Gemini\" ist eine Marke von Google LLC. Das Board ist ein Produkt von Waveshare, das du direkt dort kaufst; Talkpetlab liefert das 3D-gedruckte Gehäuse und die Software. Installer: <a href=\"https://github.com/esphome/esp-web-tools\" target=\"_blank\" rel=\"noopener\">ESP Web Tools</a> (Apache-2.0).",
- e_paste:"Füg zuerst deinen Schlüssel ein.",e_checking:"Wird geprüft…",e_keyok:"✓ Gültiger Schlüssel",e_keybad:"✗ Google lehnt diesen Schlüssel ab ({x}). Prüfe, ob er vollständig kopiert ist.",
+ e_paste:"Füg zuerst deinen Schlüssel ein.",e_checking:"Wird geprüft…",e_keyok:"✓ Gültiger Schlüssel",scan_b:"Netzwerke suchen",scan_ing:"Suche läuft… (wähle das Gerät, falls gefragt)",scan_n:"✓ {x} Netzwerke gefunden",scan_none:"✗ Keine Netzwerke gefunden. Gib den Namen von Hand ein.",scan_other:"Anderes (unten eingeben)",scan_note:"Das Gerät muss per USB verbunden sein.",listen_b:"▶ Stimme und Charakter anhören",listen_ing:"Hörprobe wird erzeugt…",e_needkey:"Prüfe zuerst deinen Schlüssel (Schritt 3).",e_tts:"✗ Hörprobe nicht möglich ({x}).",e_keybad:"✗ Google lehnt diesen Schlüssel ab ({x}). Prüfe, ob er vollständig kopiert ist.",
  e_missing:"WLAN oder Schlüssel fehlt.",e_browser:"Nutze Chrome oder Edge auf einem Computer.",e_sending:"Wird gesendet…",e_noconfirm:"Das Gerät hat \"{x}\" nicht bestätigt. Ist es installiert?",e_saved:"✓ Gespeichert. Startet neu.",
  sum:"Du speicherst:",sum_board:"Board",sum_voice:"Stimme",sum_key:"Schlüssel",hidden:"verborgen",chars:"Zeichen"
 },
@@ -549,7 +552,7 @@ fr:{
  q5:"Il ne répond pas. Que faire ?",a5:"Regarde son visage. Il dort ? Touche-le. Il réfléchit sans fin ? Vérifie le WiFi. Rien du tout ? Débranche-le puis rebranche-le. Sinon, refais l'étape Envoyer : une clé ou un mot de passe WiFi erroné est la cause la plus fréquente.",
  q6:"Comment le mettre à jour ?",a6:"Refais l'étape Installer. Si tu choisis de ne pas effacer la carte, ta configuration est conservée.",
  foot:"Talkpetlab est un projet indépendant, sans lien avec Google ni Waveshare. « Gemini » est une marque de Google LLC. La carte est un produit Waveshare que tu achètes directement chez eux ; Talkpetlab fournit le boîtier imprimé en 3D et le logiciel. Installateur : <a href=\"https://github.com/esphome/esp-web-tools\" target=\"_blank\" rel=\"noopener\">ESP Web Tools</a> (Apache-2.0).",
- e_paste:"Colle d'abord ta clé.",e_checking:"Vérification…",e_keyok:"✓ Clé valide",e_keybad:"✗ Google refuse cette clé ({x}). Vérifie qu'elle est copiée en entier.",
+ e_paste:"Colle d'abord ta clé.",e_checking:"Vérification…",e_keyok:"✓ Clé valide",scan_b:"Chercher les réseaux",scan_ing:"Recherche… (choisis l'appareil si on te le demande)",scan_n:"✓ {x} réseaux trouvés",scan_none:"✗ Aucun réseau trouvé. Tape le nom à la main.",scan_other:"Autre (tape-le ci-dessous)",scan_note:"L'appareil doit être branché en USB.",listen_b:"▶ Écouter la voix et le caractère",listen_ing:"Génération de l'extrait…",e_needkey:"Vérifie d'abord ta clé (étape 3).",e_tts:"✗ Impossible de générer l'extrait ({x}).",e_keybad:"✗ Google refuse cette clé ({x}). Vérifie qu'elle est copiée en entier.",
  e_missing:"Il manque le WiFi ou la clé.",e_browser:"Utilise Chrome ou Edge sur un ordinateur.",e_sending:"Envoi…",e_noconfirm:"L'appareil n'a pas confirmé \"{x}\". Est-il installé ?",e_saved:"✓ Enregistré. Redémarrage en cours.",
  sum:"Tu vas enregistrer :",sum_board:"carte",sum_voice:"voix",sum_key:"clé",hidden:"masqué",chars:"caractères"
 }};
@@ -737,8 +740,14 @@ $('probarClave').onclick = async () => {
   if (!k) return estado('estadoClave', t('e_paste'), 'mal');
   estado('estadoClave', t('e_checking'));
   try {
-    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(k));
+    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000&key=' + encodeURIComponent(k));
     if (!r.ok) throw new Error(r.status);
+    try {
+      const d = await r.json();
+      const tts = (d.models || []).filter(m => /tts/i.test(m.name) && (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name);
+      modeloTTS = tts.find(n => /flash/i.test(n)) || tts[0] || modeloTTS;
+    } catch (e) {}
+    claveOK = k;
     estado('estadoClave', t('e_keyok'), 'ok'); cargarVoces(k);
   } catch (e) { estado('estadoClave', t('e_keybad', e.message), 'mal'); }
 };
@@ -768,7 +777,7 @@ $('enviar').onclick = async () => {
   let puerto, lector, escritor;
   $('log').textContent = '';
   try {
-    puerto = await navigator.serial.requestPort();
+    puerto = await elegirPuerto();
     await puerto.open({ baudRate: 115200 });
     escritor = puerto.writable.getWriter();
     lector = puerto.readable.pipeThrough(new TextDecoderStream()).getReader();
@@ -803,6 +812,107 @@ $('enviar').onclick = async () => {
     try { puerto && await puerto.close(); } catch {}
   }
 };
+
+// ---------- Puerto serie compartido, redes WiFi y muestra de voz ----------
+let claveOK = '', modeloTTS = 'models/gemini-2.5-flash-preview-tts';
+async function elegirPuerto() {
+  const ps = await navigator.serial.getPorts();
+  return ps.length === 1 ? ps[0] : navigator.serial.requestPort();
+}
+$('buscarRedes').onclick = async () => {
+  if (!('serial' in navigator)) return estado('estadoRedes', t('e_browser'), 'mal');
+  let puerto, lector, escritor;
+  estado('estadoRedes', t('scan_ing'));
+  try {
+    puerto = await elegirPuerto();
+    await puerto.open({ baudRate: 115200 });
+    escritor = puerto.writable.getWriter();
+    lector = puerto.readable.pipeThrough(new TextDecoderStream()).getReader();
+    await new Promise(r => setTimeout(r, 400));
+    await escritor.write(new TextEncoder().encode('scan\n'));
+    let buf = '';
+    const fin = Date.now() + 15000;
+    while (Date.now() < fin && !buf.includes('OK scan')) {
+      const r = await Promise.race([lector.read(), new Promise(res => setTimeout(() => res({}), 300))]);
+      if (r && r.value) buf += r.value;
+    }
+    const redes = new Map();
+    for (const l of buf.split(/\r?\n/)) {
+      const m = l.match(/^WIFI (-?\d+) (.+)$/);
+      if (m && m[2].trim()) { const n = m[2].trim(), q = +m[1]; if (!redes.has(n) || redes.get(n) < q) redes.set(n, q); }
+    }
+    const lista = [...redes.entries()].sort((a, b) => b[1] - a[1]);
+    if (!lista.length) return estado('estadoRedes', t('scan_none'), 'mal');
+    const sel = $('redSel'); sel.textContent = '';
+    for (const [n, q] of lista) {
+      const o = document.createElement('option'); o.value = n;
+      o.textContent = `${n}  ${'▂▄▆█'.slice(0, q > -55 ? 4 : q > -67 ? 3 : q > -78 ? 2 : 1)}`;
+      sel.appendChild(o);
+    }
+    const otra = document.createElement('option'); otra.value = ''; otra.textContent = t('scan_other'); sel.appendChild(otra);
+    sel.style.display = 'block';
+    sel.onchange = () => { $('ssid').value = sel.value; if (!sel.value) $('ssid').focus(); else $('pass').focus(); };
+    if (!$('ssid').value) { sel.value = lista[0][0]; $('ssid').value = lista[0][0]; }
+    estado('estadoRedes', t('scan_n', lista.length), 'ok');
+  } catch (e) {
+    estado('estadoRedes', '✗ ' + (e.message || e), 'mal');
+  } finally {
+    try { lector && await lector.cancel(); } catch {}
+    try { escritor && escritor.releaseLock(); } catch {}
+    try { puerto && await puerto.close(); } catch {}
+  }
+};
+
+const MUESTRA = {
+  de: 'Hallo! Schön, dass du da bist. Erzähl mal: Was hast du heute gemacht?',
+  en: 'Hi! Great to hear from you. So, tell me: what did you do today?',
+  fr: 'Salut ! Ça me fait plaisir. Alors, raconte-moi : qu\'est-ce que tu as fait aujourd\'hui ?',
+  it: 'Ciao! Che bello sentirti. Allora, raccontami: cosa hai fatto oggi?',
+  es: '¡Hola! Qué bien oírte. Cuéntame: ¿qué has hecho hoy?'
+};
+const TONO = {
+  calido: 'Say warmly and encouragingly, at a calm, friendly pace:',
+  profe: 'Say clearly and precisely, like a patient teacher, a little slower than normal:',
+  charla: 'Say casually and cheerfully, like a friend chatting over coffee:'
+};
+const cacheVoz = new Map();
+let ctxAudio = null, fuenteAudio = null;
+async function escuchar() {
+  claveOK = claveOK || $('clave').value.trim();
+  if (!claveOK) return estado('estadoVoz', t('e_needkey'), 'mal');
+  const voz = $('voz').value, idi = $('idioma').value, est = document.querySelector('input[name=estilo]:checked').value;
+  const clave = `${voz}|${idi}|${est}`;
+  ctxAudio = ctxAudio || new AudioContext();
+  if (fuenteAudio) { try { fuenteAudio.stop(); } catch {} }
+  try {
+    let buf = cacheVoz.get(clave);
+    if (!buf) {
+      estado('estadoVoz', t('listen_ing'));
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/${modeloTTS}:generateContent?key=${encodeURIComponent(claveOK)}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: `${TONO[est]} ${MUESTRA[idi] || MUESTRA.en}` }] }],
+          generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voz } } } }
+        })
+      });
+      if (!r.ok) throw new Error(r.status);
+      const d = await r.json();
+      const parte = (d.candidates?.[0]?.content?.parts || []).find(p => p.inlineData);
+      if (!parte) throw new Error('sin audio');
+      const rate = +((parte.inlineData.mimeType || '').match(/rate=(\d+)/) || [0, 24000])[1];
+      const bin = atob(parte.inlineData.data), n = bin.length >> 1;
+      const pcm = new Int16Array(n);
+      for (let i = 0; i < n; i++) pcm[i] = (bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8)) << 16 >> 16;
+      buf = ctxAudio.createBuffer(1, n, rate);
+      const ch = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) ch[i] = pcm[i] / 32768;
+      cacheVoz.set(clave, buf);
+    }
+    fuenteAudio = ctxAudio.createBufferSource(); fuenteAudio.buffer = buf; fuenteAudio.connect(ctxAudio.destination); fuenteAudio.start();
+    estado('estadoVoz', `▶ ${voz}`, 'ok');
+  } catch (e) { estado('estadoVoz', t('e_tts', e.message || e), 'mal'); }
+}
+document.querySelectorAll('.escuchar').forEach(b => b.onclick = escuchar);
 
 aplicarIdioma(detectar());
 $('ayuda').value = ({ es: 'es', de: 'de', fr: 'fr' })[LANG] || 'en';
