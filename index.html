@@ -352,6 +352,7 @@
   .placa-mini b{font-size:12px;font-weight:600;color:#11131c;line-height:1.25}
   .placa-mini i{font-style:normal;font-size:11px;color:#6b7080;background:#f0f1f5;border-radius:7px;padding:1px 7px}
   .placa-mini.rec{border-color:#bfdcff;background:#f2f8ff}.placa-mini.rec i{color:var(--acento);background:#eaf4ff}
+  .sub{max-width:none}
 </style>
 </head>
 <body>
@@ -1150,10 +1151,22 @@ function paisVisitante(){
   }
   return tzPais;
 }
+let PAIS_IP = null;
+try { PAIS_IP = sessionStorage.getItem('tpl_pais') || null; } catch {}
 function pintarPais(lang){
-  const c = paisVisitante(); if (!c) return;
+  const c = PAIS_IP || paisVisitante(); if (!c) return;
   let n = c; try { n = new Intl.DisplayNames([lang || 'en'], { type: 'region' }).of(c); } catch {}
   $('paisTxt').textContent = n; $('pais').hidden = false;
+}
+// País exacto por IP (GeoJS, abierto y sin clave; si falla, country.is). Se pide una vez por sesión, sin cookies.
+async function paisPorIP(){
+  if (PAIS_IP) return;
+  const pedir = async (url, campo) => { const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 3000);
+    try { const r = await fetch(url, { signal: ctl.signal, cache: 'no-store' }); const j = await r.json(); return /^[A-Z]{2}$/.test(j[campo]) ? j[campo] : null; } catch { return null; } finally { clearTimeout(t); } };
+  const c = await pedir('https://get.geojs.io/v1/ip/country.json', 'country') || await pedir('https://api.country.is/', 'country');
+  if (!c) return;
+  PAIS_IP = c; try { sessionStorage.setItem('tpl_pais', c); } catch {}
+  pintarPais(document.documentElement.lang || 'en');
 }
 // ---------- Compra del cuerpo: pega aquí el Paylink de Payrexx cuando exista ----------
 const PAYLINK = '';
@@ -1195,6 +1208,7 @@ document.querySelectorAll('a.comprar').forEach(a => {
 })();
 
 aplicarIdioma(detectar());
+paisPorIP();
 $('ayuda').value = ({ es: 'es', de: 'de', fr: 'fr' })[LANG] || 'en';
 refrescar();
 irA(0);
