@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Talkpetlab</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Talkpetlab">
+<meta property="og:title" content="Talkpetlab: practise a language by talking">
+<meta property="og:description" content="A small desk companion that talks with you in the language you are learning and gently corrects you. No account, no subscription: your own Gemini key.">
+<meta property="og:url" content="https://talkpetlab.github.io/web/">
+<meta property="og:image" content="https://talkpetlab.github.io/web/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Talkpetlab: a desk companion that talks with you in the language you are learning.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M14 6h36a12 12 0 0 1 12 12v20a12 12 0 0 1-12 12H26l-12 10v-10a12 12 0 0 1-12-12V18A12 12 0 0 1 14 6z' fill='%233b7bff'/%3E%3Crect x='19' y='20' width='8' height='14' rx='4' fill='%23fff'/%3E%3Crect x='37' y='20' width='8' height='14' rx='4' fill='%23fff'/%3E%3C/svg%3E">
 <script type="module" src="install-button.js"></script>
@@ -138,9 +147,12 @@
     nav .links{display:none} .idiomas{margin-left:auto}
     .disco{width:250px;height:250px} .escena{min-height:340px}
   }
+.banda{background:linear-gradient(90deg,#3b2a05,#4a3608);color:#ffd25e;text-align:center;font:600 13px/1.4 system-ui,sans-serif;padding:7px 14px;border-bottom:1px solid rgba(255,210,94,.25)}
+  .banda b{letter-spacing:.6px;text-transform:uppercase;font-size:11.5px;margin-right:8px;border:1px solid rgba(255,210,94,.5);border-radius:999px;padding:1px 8px}
 </style>
 </head>
 <body>
+<div class="banda"><b data-i18n="proto_t"></b><span data-i18n="proto"></span></div>
 
 <nav><div class="wrap">
   <a class="logo" href="#"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 6h36a12 12 0 0 1 12 12v20a12 12 0 0 1-12 12H26l-12 10v-10a12 12 0 0 1-12-12V18A12 12 0 0 1 14 6z" fill="#3b7bff"/><rect x="19" y="20" width="8" height="14" rx="4" fill="#fff"/><rect x="37" y="20" width="8" height="14" rx="4" fill="#fff"/></svg><span>talkpet<b>lab</b></span></a>
@@ -203,8 +215,8 @@
         <p class="nota" data-i18n="p0_n"></p>
         <div class="ops">
           <label class="op"><input type="radio" name="placa" value="175c" disabled><b>Waveshare AMOLED 1.75C <span class="chip" data-i18n="soon"></span></b><span data-i18n="b175_d"></span></label>
-          <label class="op"><input type="radio" name="placa" value="18" checked><b>Waveshare AMOLED 1.8</b><span data-i18n="b18_d"></span></label>
-          <label class="op"><input type="radio" name="placa" value="atoms3r"><b>M5Stack AtomS3R + Echo Base</b><span data-i18n="bat_d"></span></label>
+          <label class="op"><input type="radio" name="placa" value="18" checked><b>Waveshare AMOLED 1.8 <span class="chip" data-i18n="expe"></span></b><span data-i18n="b18_d"></span></label>
+          <label class="op"><input type="radio" name="placa" value="atoms3r"><b>M5Stack AtomS3R + Echo Base <span class="chip" data-i18n="expe"></span></b><span data-i18n="bat_d"></span></label>
         </div>
         <div class="acc"><button class="btn pri der" data-sig data-i18n="next"></button></div>
       </div>
@@ -340,7 +352,7 @@ en:{
  inst_etq:"Setup · ~5 min",inst_title:"Install and set up",inst_sub:"Keep the board plugged into your computer with the USB-C cable.",
  browser_warn:"This page needs <b>Chrome or Edge on a computer</b>. It does not work in Safari, Firefox or on a phone.",
  s0:"Board",s1:"Install",s2:"Key",s3:"WiFi",s4:"Personality",s5:"Send",s6:"Talk!",
- p0_t:"Which board do you have?",p0_n:"If you don't have one yet, get the first one.",soon:"soon",
+ p0_t:"Which board do you have?",p0_n:"If you don't have one yet, get the first one.",soon:"soon",expe:"experimental",proto_t:"Prototype",proto:"First devices are being tested. Firmware is experimental: things may not work yet.",
  b175_d:"Round, aluminium, two mics. The board for the Talkpetlab body.",b18_d:"Rectangular, 368×448 px, with speaker.",bat_d:"Tiny, 24 mm, 128 px screen.",
  next:"Next",back:"Back",installed:"It's installed",
  p1_t:"Install the software",p1_l1:"Connect the board to your computer with the USB-C cable.",p1_l2:"Press the button and pick the port that appears (often \"USB JTAG/serial debug unit\" or \"ESP32-S3\").",p1_l3:"Confirm and wait about a minute without unplugging.",
@@ -390,7 +402,7 @@ es:{
  inst_etq:"Instalación · ~5 min",inst_title:"Instalar y configurar",inst_sub:"Ten la placa enchufada al ordenador con el cable USB-C.",
  browser_warn:"Esta página necesita <b>Chrome o Edge en un ordenador</b>. No funciona en Safari, Firefox ni en el móvil.",
  s0:"Placa",s1:"Instalar",s2:"Clave",s3:"WiFi",s4:"Personalidad",s5:"Enviar",s6:"¡A hablar!",
- p0_t:"¿Qué placa tienes?",p0_n:"Si aún no tienes ninguna, compra la primera.",soon:"pronto",
+ p0_t:"¿Qué placa tienes?",p0_n:"Si aún no tienes ninguna, compra la primera.",soon:"pronto",expe:"experimental",proto_t:"Prototipo",proto:"Estamos probando los primeros aparatos. El firmware es experimental: puede que algo aún no funcione.",
  b175_d:"Redonda, de aluminio, con dos micros. La placa del cuerpo Talkpetlab.",b18_d:"Rectangular, 368×448 px, con altavoz.",bat_d:"Diminuta, 24 mm, pantalla de 128 px.",
  next:"Siguiente",back:"Atrás",installed:"Ya está instalado",
  p1_t:"Instalar el programa",p1_l1:"Conecta la placa al ordenador con el cable USB-C.",p1_l2:"Pulsa el botón y elige el puerto que aparezca (suele llamarse \"USB JTAG/serial debug unit\" o \"ESP32-S3\").",p1_l3:"Acepta y espera aproximadamente un minuto sin desenchufar.",
@@ -440,7 +452,7 @@ de:{
  inst_etq:"Einrichtung · ~5 Min.",inst_title:"Installieren und einrichten",inst_sub:"Lass das Board mit dem USB-C-Kabel am Computer angeschlossen.",
  browser_warn:"Diese Seite braucht <b>Chrome oder Edge auf einem Computer</b>. Safari, Firefox und Handys funktionieren nicht.",
  s0:"Board",s1:"Installieren",s2:"Schlüssel",s3:"WLAN",s4:"Charakter",s5:"Senden",s6:"Los!",
- p0_t:"Welches Board hast du?",p0_n:"Falls du noch keins hast: nimm das erste.",soon:"bald",
+ p0_t:"Welches Board hast du?",p0_n:"Falls du noch keins hast: nimm das erste.",soon:"bald",expe:"experimentell",proto_t:"Prototyp",proto:"Die ersten Geräte werden getestet. Die Firmware ist experimentell: Manches funktioniert vielleicht noch nicht.",
  b175_d:"Rund, Aluminium, zwei Mikros. Das Board für das Talkpetlab-Gehäuse.",b18_d:"Rechteckig, 368×448 px, mit Lautsprecher.",bat_d:"Winzig, 24 mm, 128-px-Display.",
  next:"Weiter",back:"Zurück",installed:"Ist installiert",
  p1_t:"Software installieren",p1_l1:"Schliess das Board mit dem USB-C-Kabel an den Computer an.",p1_l2:"Klick auf den Button und wähle den angezeigten Port (oft \"USB JTAG/serial debug unit\" oder \"ESP32-S3\").",p1_l3:"Bestätigen und etwa eine Minute warten, ohne auszustecken.",
@@ -490,7 +502,7 @@ fr:{
  inst_etq:"Installation · ~5 min",inst_title:"Installer et configurer",inst_sub:"Garde la carte branchée à l'ordinateur avec le câble USB-C.",
  browser_warn:"Cette page nécessite <b>Chrome ou Edge sur un ordinateur</b>. Elle ne fonctionne pas avec Safari, Firefox ni sur mobile.",
  s0:"Carte",s1:"Installer",s2:"Clé",s3:"WiFi",s4:"Caractère",s5:"Envoyer",s6:"Parle !",
- p0_t:"Quelle carte as-tu ?",p0_n:"Si tu n'en as pas encore, prends la première.",soon:"bientôt",
+ p0_t:"Quelle carte as-tu ?",p0_n:"Si tu n'en as pas encore, prends la première.",soon:"bientôt",expe:"expérimental",proto_t:"Prototype",proto:"Les premiers appareils sont en test. Le firmware est expérimental : certaines choses peuvent ne pas encore marcher.",
  b175_d:"Ronde, aluminium, deux micros. La carte du boîtier Talkpetlab.",b18_d:"Rectangulaire, 368×448 px, avec haut-parleur.",bat_d:"Minuscule, 24 mm, écran 128 px.",
  next:"Suivant",back:"Retour",installed:"C'est installé",
  p1_t:"Installer le logiciel",p1_l1:"Branche la carte à l'ordinateur avec le câble USB-C.",p1_l2:"Clique sur le bouton et choisis le port qui apparaît (souvent \"USB JTAG/serial debug unit\" ou \"ESP32-S3\").",p1_l3:"Confirme et attends environ une minute sans débrancher.",
