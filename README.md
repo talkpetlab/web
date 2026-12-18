@@ -29,7 +29,7 @@ A printable guide is available in English, Spanish, German and French: [guia.htm
 
 - For adults (18+), as required by the Gemini API terms.
 - Your conversations go to Google under your own account and its terms. Talkpetlab collects nothing.
-- Gemini usage is billed by Google to you. Typical use (about 30 minutes a day) costs a few francs or euros a month.
+- Gemini usage is billed by Google to you. Typical use (about 30 minutes a day) costs roughly 10 CHF or EUR a month.
 
 ## Status
 
